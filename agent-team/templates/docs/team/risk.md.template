@@ -1,0 +1,9 @@
+# 风险与不可逆操作（{{PROJECT_NAME}}）
+
+## 规则
+- 不可逆操作先停：人类确认 + pre-mortem + 回滚计划。
+- 风险分级：{{RISK_LEVELS_DECISION_PENDING}}
+- 回滚步骤：{{ROLLBACK_STEPS}}
+
+## 判据
+- 每个不可逆操作有回滚方案；0 占位符。

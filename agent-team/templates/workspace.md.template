@@ -1,0 +1,19 @@
+# WORKSPACE：{{MEMBER_ID}}
+
+## 身份 / 角色
+{{ROLE_ID}} — {{ONE_LINE_ROLE}}
+
+## 领域
+{{DOMAIN}}
+
+## 写入范围
+{{WRITE_SCOPE}}
+
+## 当前焦点
+{{CURRENT_FOCUS}}
+
+## 交接
+{{HANDOFF}}
+
+## 索引
+{{LINKS}}

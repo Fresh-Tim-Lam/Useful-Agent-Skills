@@ -1,0 +1,16 @@
+# 科研文档索引（{{PROJECT_NAME}}）
+
+> 可选附录：默认不生成；启用科研模式后由此模板生成。
+
+## 文档
+| 路径 | 职责 | owner | 状态 |
+|---|---|---|---|
+| docs/research/README.md | 科研入口与索引 | {{OWNER}} | {{STATUS}} |
+| {{EXPERIMENT_LOG_PATH}} | 实验日志 | {{OWNER}} | {{STATUS}} |
+| {{BUDGET_PATH}} | 预算与基准 | {{OWNER}} | {{STATUS}} |
+
+## 需并入的 reference 组（按 name `research-team-bootstrap`）
+- 审计与门禁 / 目录 / 预算 / AOCI 引导 / 建模与日志
+
+## 判据
+- `docs/README` 全登记、断链 0；空实验闭环 PASS；0 占位符。

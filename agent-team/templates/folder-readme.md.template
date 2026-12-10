@@ -1,0 +1,19 @@
+# {{FOLDER_NAME}}
+
+> 本目录是一个语义单元：一个可命名职责。
+
+## 职责
+{{RESPONSIBILITY}}
+
+## 边界
+- 不做：{{NOT_DOING}}
+
+## 依赖 / 被依赖
+- 依赖：{{DEPENDS_ON}}
+- 被依赖：{{DEPENDED_BY}}
+
+## 取舍
+{{TRADEOFFS}}
+
+## 约束
+{{CONSTRAINTS}}

@@ -1,0 +1,12 @@
+# Covenant 接入（{{PROJECT_NAME}}）
+
+## 命令
+- 生成看板：{{COVENANT_BUILD_CMD}}
+- 校验：{{COVENANT_VERIFY_CMD}}
+
+## 状态
+- 当前：{{COVENANT_STATUS}}
+- 缺口：{{COVENANT_GAPS}}
+
+## 判据
+- 看板可生成且与代码一致；状态真实；0 占位符。

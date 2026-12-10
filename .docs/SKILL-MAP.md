@@ -7,8 +7,8 @@
 
 | 场景 | 首选 | 不要用 / 补充 |
 |---|---|---|
-| 建常驻工程团队（org.json/角色/写域/路由/校验器） | [agent-team](../agent-team/SKILL.md) | 项目层契约用 `index-first-project-kickoff`；科研用 `research-team-bootstrap` |
-| 运行工程团队（派发/测量/单向门/验收/证据/成员工作区/手动节拍） | [agent-team](../agent-team/SKILL.md) | 建队与运行已合并为同一入口，按阶段读 reference |
+| 初始化常驻工程团队（项目骨架/文档、org.json/角色/工作区、索引/工具、验收） | [agent-team](../agent-team/SKILL.md) | 多阶段、多 agent；初始化完成后团队读目标项目 `docs/team/*` 与 `AGENTS.md`，不再读 skill |
+| 团队日常运行（派发/测量/单向门/验收/证据/成员工作区/手动节拍） | 目标项目 `docs/team/*`（由 `agent-team` 生成） | 不再由 skill 承担；缺少就回到初始化阶段补 |
 | 新项目从零搭目录/索引/图示/团队契约 | [index-first-project-kickoff](../index-first-project-kickoff/SKILL.md) | 不要用 `agent-team` 代替项目层契约 |
 | 科研工作区（AOCI/XERJ/PreRun→审计→A/A→追认） | [research-team-bootstrap](../research-team-bootstrap/SKILL.md) | 不要用工程团队包代替科研门禁/角色 |
 | 群体智能 / 涌现层（六机制、指标、灰度） | [agent-team-emergence-spec](../agent-team-emergence-spec/SKILL.md) | 它是 `agent-team` 的 L1 增量层；基础团队规则回 `agent-team`，不是替代 |
@@ -23,11 +23,11 @@
 ```text
 agent-team-emergence-spec
   ├─ L0 → index-first-project-kickoff
-  ├─ 团队建队与运行 → agent-team
-  └─ 手动节拍 → agent-team/references/manual-cadence
+  ├─ 团队初始化 → agent-team
+  └─ 手动节拍 → 目标项目 docs/team/cadence.md
 
 index-first-project-kickoff
-  ├─ 团队建队与运行 → agent-team
+  ├─ 团队初始化 → agent-team
   └─ fitness 指针 ↔ agent-team-emergence-spec/02
 
 backprop-learning
@@ -44,17 +44,18 @@ DSH 加载层面各目录独立；上面只是“内容上按名字引用”，�
 | 重叠区 | 唯一事实源 | 其它位置怎么处理 |
 |---|---|---|
 | 用户可读汇报/沟通 | [plain-user-brief](../plain-user-brief/SKILL.md) | [research 05](../research-team-bootstrap/references/05_communication_and_logs.md) 是科研 kit 内兼容副本，冲突时以 `plain-user-brief` 为准 |
-| 工程团队：建队 + 运行 | [agent-team](../agent-team/SKILL.md) | 阶段 A 读 `bootstrap-*`，阶段 B 读运行 references；不再拆成两个 skill |
+| 工程团队：初始化 + 文档生成 | [agent-team](../agent-team/SKILL.md) | 多阶段、多 agent；日常运行规则生成到目标项目 `docs/team/*`；不再作为运行时手册 |
 | 科研团队 | [research-team-bootstrap](../research-team-bootstrap/SKILL.md) | 与 `agent-team` **并列**，不互相合并；科研包保留 AOCI/XERJ/门禁 |
-| 项目 kickoff | [index-first-project-kickoff](../index-first-project-kickoff/SKILL.md) | `agent-team` 只管团队本身，不管项目目录/验收阶梯 |
+| 项目 kickoff | [index-first-project-kickoff](../index-first-project-kickoff/SKILL.md) | `agent-team` 只负责团队初始化；项目目录/验收阶梯不重复定义 |
 | 涌现层 | [agent-team-emergence-spec](../agent-team-emergence-spec/SKILL.md) | L1 增量层：只写六机制/指标/灰度；基础团队规则回 `agent-team`，不重写 |
 
 ## 4. 合并记录
 
 | 日期 | 动作 | 去向 / 证据 |
 |---|---|---|
-| 2026-12-09 | `agent-team-protocol-fallback` 合并进治理 skill | [manual-cadence.md](../agent-team/references/manual-cadence.md)；原目录归档 `docs/archive/skills/` |
+| 2026-12-09 | `agent-team-protocol-fallback` 合并进治理 skill | `cadence.md.template`（[模板](../agent-team/templates/docs/team/cadence.md.template)）；原目录归档 `docs/archive/skills/` |
 | 2026-12-09 | `agent-team-bootstrap` + `agent-team-governance` 合并 | [agent-team](../agent-team/SKILL.md)：阶段 A 建队 + 阶段 B 运行；原目录归档 `docs/archive/skills/` |
+| 2026-12-10 | `agent-team` 重构为初始化战役 skill | 运行时手册改为目标项目 `docs/team/*` 模板；旧版备份 `docs/archive/skills/agent-team-pre-init/` |
 | 2026-12-09 | `chorus-meta-spec` 改名 | `agent-team-emergence-spec`（项目代号限定过窄） |
 
 ## 5. 新增 / 合并检查

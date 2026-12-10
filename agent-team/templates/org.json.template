@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "project": "{{PROJECT_NAME}}",
+  "members": [
+    {
+      "id": "{{ROLE_ID}}",
+      "name": "{{ROLE_NAME}}",
+      "reportsTo": "{{PARENT_ID}}",
+      "write_scope": ["{{GLOB}}"],
+      "deliverables": ["{{DELIVERABLE}}"],
+      "status": "active"
+    }
+  ]
+}

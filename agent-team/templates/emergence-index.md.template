@@ -1,0 +1,16 @@
+# 涌现层文档索引（{{PROJECT_NAME}}）
+
+> 可选附录：默认不生成；团队稳定交付且要证明「比基线更好」时才启用。
+
+## 文档
+| 路径 | 职责 | owner | 状态 |
+|---|---|---|---|
+| {{METRICS_PATH}} | M1–M6 指标与开关 | {{OWNER}} | {{STATUS}} |
+| {{EXPERIMENT_LOG_PATH}} | 灰度实验日志 | {{OWNER}} | {{STATUS}} |
+| {{ROLLBACK_PATH}} | 回滚记录 | {{OWNER}} | {{STATUS}} |
+
+## 需并入的 reference 组（按 name `agent-team-emergence-spec`）
+- 定位与 Δ 账本 / 适应度指标 / 痕迹 / 共识 / 策略更新 / 拓扑 / 落地与回滚
+
+## 判据
+- 机制默认 off、仅 M2 measure；答不出五问只标 experimental；0 占位符。

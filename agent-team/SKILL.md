@@ -1,91 +1,85 @@
 ---
 name: agent-team
-description: Use when starting, porting, or leading a resident agent team on a DSH project — phase A sets up org.json/roles/write scopes/routing/maintain validator; phase B runs dispatch, measurement hermeticity, one-way-door gating, verification, evidence, member workspaces, and manual cadence when the plugin lacks a scheduler.
+description: Use when a blank or half-built project must become a resident agent team with local specs — 多阶段多 agent 初始化：骨架/文档、组织/工作区、索引/工具、验收；不用于运行时派发/验收、单 agent 小任务。
+whenToUse: 空白/半空项目初始化团队与规范；存量项目补齐文档与组织；给团队换一套可验收的规范。
 ---
 
-# Agent 团队：建队 → 运行
+# Agent 团队初始化（多阶段，多 agent）
 
-一个入口，两个阶段：**阶段 A 让团队存在且可校验；阶段 B 让团队可信地跑。** 阶段 A 的产物（org.json、角色/工作区、路由表、校验器）是阶段 B 的输入。
+这是一次性初始化，不是运行时手册。初始化完成后，团队读目标项目里的 `AGENTS.md` 与 `docs/team/*`，不再读本 skill。
+
+## 第一屏
+
+1. 先读 [references/10-campaign.md](references/10-campaign.md)：阶段、门禁、状态文件、多 agent 分工。
+2. 按阶段读：[20-project](references/20-project.md) → [30-team](references/30-team.md) → [40-index-tools](references/40-index-tools.md) → [50-acceptance](references/50-acceptance.md)。
+3. 科研/涌现可选：[90-research](references/90-research.md)、[91-emergence](references/91-emergence.md)（默认不启用）。
+4. 一次只做一个阶段；前一段门禁不过，不启下一段。
 
 ## 何时用 / 不用
 
-- **用**：新仓库从零建常驻团队；把某个仓库的团队规范移植到另一个仓库；团队出现漂移（owner 不存在、写域重叠、任务挂错人）；需要多 agent 派发、测量、验收、证据。
-- **不用**：单 agent、单文件、一次性能看完的改动；一次性脚本；纯问答/只读检索。派发的固定开销常常大于任务本身。
+- 用：空白/半空项目初始化团队与规范；存量项目补齐文档与组织；给团队换一套可验收的规范。
+- 不用：日常派发/验收/证据/风险/节拍（读目标项目 `docs/team/*`）；单 agent 小任务；只改一个文件；纯问答。
 
-## 两个阶段
+## 完成是什么（15 份文档）
 
-| 阶段 | 目标 | 主要产物 | 细节 |
+初始化完成的判据：目标项目里存在并验收通过以下文档（规范见 [20-project](references/20-project.md)）：
+
+1. 根 `README.md` · 2. `AGENTS.md` · 3. `docs/README.md` · 4. 每个一级目录 `README.md` · 5. `agents/org.json` · 6. `agents/roles/<id>/ROLE.md` · 7. `agents/members/<id>/WORKSPACE.md` + `README.md` · 8. `agents/routing.md` · 9. `docs/team/*` · 10. `docs/tools/*` · 11. `docs/decisions/*` · 12. `docs/team/acceptance.md` · 13. `scripts/check-*` 与 `agents/maintain.mjs` · 14. `agents/init-state.json` · 15. `agents/init-report.md`
+
+## 五阶段
+
+| 阶段 | 谁做 | 产物 | 完成判据 |
 |---|---|---|---|
-| **A 建队** | 把「谁写哪、谁验收、怎么交接」变成磁盘契约 | `agents/org.json`、`agents/roles/<id>/ROLE.md` + `WORKSPACE.md` + `notes/` + `scratch/`、`agents/maintain.mjs`、路由表 | [bootstrap-scaffold](references/bootstrap-scaffold.md)、[bootstrap-prompts](references/bootstrap-prompts.md) |
-| **B 运行** | 让派发、测量、验收、证据、成员工作区可信 | 任务卡、交接、证据、报告、状态文件 | 下方 7 个运行参考 |
+| 0 评估与计划 | Leader/Orchestrator | `init-plan.md`、`init-state.json` | 计划确认；state schema 合法 |
+| 1 骨架与文档 | project-initializer | README/AGENTS/docs/每目录 README | check-docs 通过；0 占位符 |
+| 2 组织与工作区 | team-initializer + 每个 Member | org.json/ROLE/routing/AGENTS/工作区 | maintain errors=0；成员回执 |
+| 3 索引与工具 | docs-index-initializer | 索引基线/工具文档/检查脚本 | verify 通过；工具状态真实 |
+| 4 验收与交接 | verifier（不写文档者） | init-report/验收记录 | 15 份文档全 PASS；用户签收 |
 
-## 阶段 A：建队（bootstrap）
+## 不能单 agent one-go
 
-### 五条不变量
+- 内容量超出单次上下文；写域不同；验收必须独立；成员工作区由成员本人写；中断后要能续跑。
+- 保证方式：阶段门禁（[10-campaign](references/10-campaign.md)）、多写者分域（[30-team](references/30-team.md)）、独立 verifier（[50-acceptance](references/50-acceptance.md)）、状态文件（`agents/init-state.json`）。
 
-1. **每个改动有唯一 owner**：同一件事不派给两个角色。
-2. **写域 glob 互斥**：两个角色的 scope 不得重叠，重叠即告警。
-3. **派发只给上下文包**：目标、边界、验收、相关文件路径、交回格式；不转发整段对话。
-4. **交接六字段**：状态 / 改动文件 / 复现命令或证据 / 风险 / 下一步 / 记忆写入。
-5. **校验器 errors=0 才算完成**：结论必须指向命令输出或磁盘产物，缺证据写「未核实」。
+## 成员不读本 skill
 
-### 落地五步
+- 成员读目标项目生成的 `AGENTS.md`、`docs/team/*`、自己的 `ROLE.md` 与 `WORKSPACE.md`。
+- 本 skill 只给初始化者用；初始化结束后可从库中停用。
 
-1. **定层与角色**：Owner（人类，唯一可改组织规则）→ Orchestrator（唯一调度）→ Lead（方向）→ Specialist（执行）。
-2. **写 `agents/org.json`**：角色、层级、写域、协议；字段与校验规则见 [bootstrap-scaffold](references/bootstrap-scaffold.md)。
-3. **每个角色目录 = 岗位规范 + 个人工作区**：`ROLE.md` 固定六节；同目录 `WORKSPACE.md`（当前焦点/交接/未决/notes 索引）+ `notes/` + `scratch/`；缺 `WORKSPACE.md` 即 error。
-4. **写 `agents/maintain.mjs`**：把不变量变成可执行检查；先造坏样例证明会判红。
-5. **写路由表并纳入 always-applied 规则**：`改动位置 → 唯一角色`；否则派发退化成「谁有空谁上」。
+## 输入（初始化前必须拿到）
 
-## 阶段 B：运行（governance）
+- 项目路径与现状：空白/半空、已有文档、已有团队目录。
+- 目标约束：技术栈、团队规模、是否有架构边界、工程或科研、语言习惯。
+- 工具可用性：Covenant/AOCI/XERJ 能否安装与运行；不可用记缺口。
+- 用户禁止项：不覆盖已有文件、最小改动、时间盒。
+- 完成定义：默认用 15 份文档；用户另有定义则写入计划。
 
-### 六条不变量
+## 状态文件与暂停恢复
 
-1. **先证明测量可信，再测产品** —— 工具故障的症状和产品缺陷一模一样。
-2. **不可逆操作先停下** —— 单向门要人类确认 + pre-mortem + 回滚计划。
-3. **测试必须走被测路径** —— 没走到的路径上「通过」等于没测。
-4. **差异必须可归因** —— 测量不密封时，任何「改进/退化」结论作废。
-5. **每个数字可追溯** —— 报告里的数字都能落回一个带 sha 的原始产物。
-6. **每个成员有个人工作区** —— 岗位规范、当前焦点、交接、笔记落在自己的目录，不靠会话记忆。
-
-### 运行路由
-
-| 你要做的事 | 读 |
-|---|---|
-| 分派任务、定角色、划写域、读代码前排除陷阱 | [roles-and-dispatch](references/roles-and-dispatch.md) |
-| 做对比测量、性能/保真度基线、判「是否退化」 | [measurement-hermeticity](references/measurement-hermeticity.md) |
-| 动删除、迁移、基线、用户数据；定风险等级 | [risk-management](references/risk-management.md) |
-| 写验收、写判等工具、测试通过但你不信 | [verification-patterns](references/verification-patterns.md) |
-| 写报告、交接结论、维护活清单/登记册 | [evidence-discipline](references/evidence-discipline.md) |
-| 给成员建个人规范/工作区目录、定义交接与归档 | [member-workspace](references/member-workspace.md) |
-| 插件无 scheduler/定时触发，需要人工节拍 | [manual-cadence](references/manual-cadence.md) |
-
-## 跨阶段硬规则
-
-- **主对话不直接改产品文件**：≥1 文件或 ≥10 行的改动一律派发；纯只读排查可例外；用户明确说「你直接改」时才可跳过并说明。
-- **`org.json` 变更需人类批准**：主对话不得自行增删角色。
-- **owner 必须在汇报链之下**，且同一 owner 同时 doing 的任务不超过 2 条。
-- **交接不得用推测**：证据不足退回补证据；未核实必须标注「未核实」。
-- **不得有并行事实源**：能复用就复用；宁可开临时窗口暴露旧实现，也不复制一份长期并存。
-- **写域到产物级**：共享报告目录不是独占写域；两个任务不会同时写同一文件，就不该有相同写域。
-- **成员工作区本人单写**：`org.json`/roster/索引由 Lead 单写；他人只读成员工作区。
+- `agents/init-state.json` 记录五阶段、owner、产物、gate、blockers。
+- 中断后从第一个非 `done` 阶段续跑；`blocked` 写原因与解阻条件。
+- 每段结束跑 [validate-init-state.py](scripts/validate-init-state.py)；跳阶段即失败。
 
 ## 反模式
 
-| 症状 | 多半是 |
+- 一个 agent 从阶段 0 跑到阶段 4。
+- 跳过阶段 3 直接写运行时手册。
+- 复制空模板不填项目事实。
+- 验收由写文档的人自己做。
+
+## 路由
+
+| 要做的事 | 读 |
 |---|---|
-| 主对话边拆任务边改代码 | 上下文被实现细节占满，派发与验收失真 |
-| 两个角色 scope 都写 `src/**` | 并发写同一文件，冲突无法归因 |
-| 任务 owner 填人名而非角色 id | 校验器报错，或角色体系被架空 |
-| 交接只有「已完成」 | 无法复现，等于没有交付 |
-| 规则文档两份副本 | 漂移后没人知道哪份是真的 |
-| 校验器常年 PASS 但没造过坏样例 | 可能没有判别力，是「假绿」 |
-| 成员工作区变成第二份 org.json | 两套编制；组织事实以 org.json 为准 |
+| 阶段/门禁/状态/多 agent 分工 | [references/10-campaign.md](references/10-campaign.md) |
+| 骨架与文档体系（含 15 份文档规范） | [references/20-project.md](references/20-project.md) |
+| 组织/角色/写域/工作区/路由 | [references/30-team.md](references/30-team.md) |
+| 索引基线/工具接入/检查脚本 | [references/40-index-tools.md](references/40-index-tools.md) |
+| 验收/交接/冷启动/签收 | [references/50-acceptance.md](references/50-acceptance.md) |
+| 科研 kit（可选） | [references/90-research.md](references/90-research.md) |
+| 涌现层（可选） | [references/91-emergence.md](references/91-emergence.md) |
 
 ## 边界
 
-- **同一方法族**：项目层 `index-first-project-kickoff` → 团队层本 skill → 可选 L1 `agent-team-emergence-spec`；总览见库级 `skills/.docs/AGENT-METHOD.md`。
-- **项目 kickoff**（目录/索引/图示/验收阶梯）→ `index-first-project-kickoff`；
-- **科研工作区**（AOCI/XERJ/PreRun→审计→A/A→追认）→ `research-team-bootstrap`；
-- **群体智能涌现层**（六机制/指标/灰度）→ `agent-team-emergence-spec`；
-- 本 skill 只管**团队本身**：建队文件 + 运行纪律，不替代上述三者。
+- 本 skill 只做初始化；运行规则在目标项目 `docs/team/*`。
+- 用户汇报格式按 name 加载 `plain-user-brief`；维护本库按 name 加载 `skill-library-maintenance`。

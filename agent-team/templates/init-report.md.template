@@ -1,0 +1,16 @@
+# 初始化报告（{{PROJECT_NAME}}）
+
+## 完成情况
+| 阶段 | 状态 | 产物 | 门禁 |
+|---|---|---|---|
+| 0 评估与计划 | {{S0_STATUS}} | {{S0_ARTIFACTS}} | {{S0_GATE}} |
+| 1 骨架与文档 | {{S1_STATUS}} | {{S1_ARTIFACTS}} | {{S1_GATE}} |
+| 2 组织与工作区 | {{S2_STATUS}} | {{S2_ARTIFACTS}} | {{S2_GATE}} |
+| 3 索引与工具 | {{S3_STATUS}} | {{S3_ARTIFACTS}} | {{S3_GATE}} |
+| 4 验收与交接 | {{S4_STATUS}} | {{S4_ARTIFACTS}} | {{S4_GATE}} |
+
+## 缺口与下一步
+{{GAPS_AND_NEXT}}
+
+## 判据
+- 每阶段有结论；缺口显式；0 占位符。

@@ -1,0 +1,12 @@
+# 项目骨架清单（模板：替换 {{...}}，删不适用项）
+
+## 一级目录
+{{DIR_1}} — {{PURPOSE}}
+{{DIR_2}} — {{PURPOSE}}
+
+## 每个目录必须
+- {{DIR}}/README.md：职责/边界/依赖/取舍/约束
+- 根 README.md、docs/README.md、AGENTS.md
+
+## 判据
+- 一级目录齐；每目录有 README；根白名单无多余文件。

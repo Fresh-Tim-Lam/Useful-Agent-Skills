@@ -1,0 +1,12 @@
+# XERJ 接入（{{PROJECT_NAME}}）
+
+## 命令
+- 索引：{{XERJ_INDEX_CMD}}
+- 检索自检：{{XERJ_SEARCH_CMD}}
+
+## 状态
+- 当前：{{XERJ_STATUS}}
+- 缺口：{{XERJ_GAPS}}
+
+## 判据
+- 检索自检可复现；状态真实；0 占位符。

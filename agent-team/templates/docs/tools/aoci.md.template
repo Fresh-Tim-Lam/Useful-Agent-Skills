@@ -1,0 +1,12 @@
+# AOCI 接入（{{PROJECT_NAME}}）
+
+## 命令
+- 建索引：{{AOCI_INDEX_CMD}}
+- 校验：{{AOCI_VERIFY_CMD}}
+
+## 状态
+- 当前：{{AOCI_STATUS}}
+- 缺口：{{AOCI_GAPS}}
+
+## 判据
+- 命令可复现；状态真实；0 占位符。

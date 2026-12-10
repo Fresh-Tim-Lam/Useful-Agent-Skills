@@ -1,0 +1,19 @@
+# ROLE：{{ROLE_ID}}
+
+## 身份
+{{IDENTITY}}
+
+## 职责边界
+{{BOUNDARY}}
+
+## 写入范围
+{{WRITE_SCOPE}}
+
+## 交付标准
+{{DELIVERABLE_STANDARD}}
+
+## 交接格式
+{{HANDOFF_FORMAT}}
+
+## 禁忌
+{{FORBIDDEN}}

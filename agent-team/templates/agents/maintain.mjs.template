@@ -1,0 +1,69 @@
+// 团队组织校验器（{{PROJECT_NAME}}）
+// 用法：node agents/maintain.mjs
+// 返回：errors=0 通过；无检查项返回 2（防假绿）。
+// 坏样例：复制 org.json 使两个角色同 id → "角色 id 重复"，errors≥1；
+// 坏样例：删掉 ROLE.md 的某一节 → "缺: ## 职责边界"，errors≥1。
+
+import { readFileSync, existsSync } from "node:fs";
+
+const ROLE_SECTIONS = ["## 身份", "## 职责边界", "## 写入范围", "## 交付标准", "## 交接格式", "## 禁忌"];
+const CHECKS = [];
+const errors = [];
+
+function readJson(path) {
+  return JSON.parse(readFileSync(path, "utf8"));
+}
+
+function rolesOf() {
+  try {
+    const org = readJson("agents/org.json");
+    return Array.isArray(org.members) ? org.members : [];
+  } catch (e) {
+    errors.push(`org-json: 无法解析 agents/org.json (${e.message})`);
+    return [];
+  }
+}
+
+// 检查 1：org.json 可解析、角色 id 唯一
+CHECKS.push("org-json");
+const members = rolesOf();
+if (members.length === 0) errors.push("org-json: members 为空");
+const ids = members.map((m) => m.id);
+const dup = [...new Set(ids.filter((id, i) => ids.indexOf(id) !== i))];
+if (dup.length) errors.push(`org-json: 角色 id 重复: ${dup.join(", ")}`);
+
+// 检查 2：每角色 ROLE.md 六节齐
+CHECKS.push("role-sections");
+for (const m of members) {
+  const p = `agents/roles/${m.id}/ROLE.md`;
+  if (!existsSync(p)) {
+    errors.push(`role-sections: 缺 ${p}`);
+    continue;
+  }
+  const text = readFileSync(p, "utf8");
+  const missing = ROLE_SECTIONS.filter((s) => !text.includes(s));
+  if (missing.length) errors.push(`role-sections: ${m.id} 缺 ${missing.join(", ")}`);
+}
+
+// 检查 3：写域互斥（同一路径不归两个角色）
+CHECKS.push("write-scope");
+const owner = new Map();
+for (const m of members) {
+  for (const scope of m.write_scope || []) {
+    if (owner.has(scope) && owner.get(scope) !== m.id) {
+      errors.push(`write-scope: ${scope} 同时属于 ${owner.get(scope)} 与 ${m.id}`);
+    } else {
+      owner.set(scope, m.id);
+    }
+  }
+}
+
+if (CHECKS.length === 0) {
+  console.log("no-checks: 没有检查项视为失败（防假绿）");
+  console.log("errors=1");
+  process.exit(2);
+}
+
+for (const e of errors) console.log(e);
+console.log(`errors=${errors.length}`);
+process.exit(errors.length === 0 ? 0 : 1);

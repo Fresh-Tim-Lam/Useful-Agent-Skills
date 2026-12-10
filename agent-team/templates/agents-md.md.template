@@ -1,0 +1,19 @@
+# AGENTS.md —— 团队契约（{{PROJECT_NAME}}）
+
+## 角色与写域
+{{ROLE_TABLE}}
+
+## 派发不变量（L1–L12）
+{{INVARIANTS}}
+
+## 验收阶梯（L0–L6）
+{{ACCEPTANCE_LADDER}}
+
+## 漂移审计（A1–A8）
+{{AUDIT_ITEMS}}
+
+## 禁止项
+{{FORBIDDEN}}
+
+## 判据
+- 六段齐全；角色与 `agents/org.json` 一致；命令可运行；0 占位符。

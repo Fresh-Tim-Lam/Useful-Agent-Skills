@@ -1,0 +1,14 @@
+# {{PROJECT_NAME}}
+
+{{ONE_LINE_DESCRIPTION}}
+
+## 从哪开始
+- 团队规范：`AGENTS.md`
+- 文档索引：`docs/README.md`
+- 初始化状态：`agents/init-state.json`
+
+## 如何与 agent 协作
+{{COLLABORATION_RULES}}
+
+## 判据
+- 首屏能回答「这是什么/从哪开始」；0 个占位符。
