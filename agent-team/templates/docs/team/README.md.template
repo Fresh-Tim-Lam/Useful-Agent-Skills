@@ -1,0 +1,8 @@
+# 团队运行手册（{{PROJECT_NAME}}）
+
+> 本目录是团队日常唯一规范来源；初始化完成后团队读这里，不读 skill。
+
+- 职责：{{TEAM_SCOPE}}
+- 文件清单：dispatch、evidence、verification、risk、cadence、member-lifecycle、acceptance
+- owner：{{OWNER}}
+- 何时更新：规则变化时先改本目录，再同步 `AGENTS.md` 与验收记录。

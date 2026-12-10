@@ -5,7 +5,7 @@
 
 **读者**：project-initializer；之后维护文档的成员。
 ## 做什么
-1. 建一级目录骨架；每个目录写 `README.md`（职责/边界/依赖/取舍/约束）。
+1. 建一级目录骨架；每个目录写 `README.md`；docs/team、docs/tools、docs/decisions 三份子目录 README 用对应模板生成。
 2. 写根 `README.md`：项目是什么、如何与 agent 协作、入口链接。
 3. 写 `docs/README.md`：全部文档的登记与职责。
 4. 按 [../templates/](../templates/) 生成 15 份文档中的入口/目录/运行/工具/记录组；删不适用章节。
@@ -15,7 +15,7 @@
 | 组 | 文档 | owner | 判据 |
 |---|---|---|---|
 | 入口 | 根 `README.md`、`docs/README.md` | project-initializer | 首屏能答「是什么/从哪开始」；索引 100% 登记、断链 0 |
-| 目录 | 每个一级目录 `README.md` | project-initializer | 五段语料齐、首行即职责 |
+| 目录 | 每个目录 `README.md`（含 docs/team、docs/tools、docs/decisions 的 README 模板） | project-initializer | 四要素（职责/文件清单/owner/何时更新）齐、首行即职责 |
 | 团队 | `AGENTS.md`、`agents/org.json`、`agents/roles/<id>/ROLE.md`、`agents/members/<id>/WORKSPACE.md` + `README.md`、`agents/routing.md` | team-initializer；成员本人写工作区 | 见 [30-team](30-team.md) |
 | 运行 | `docs/team/*`、`docs/team/acceptance.md` | project/team owner | 每份有 owner 与可执行判据 |
 | 工具 | `docs/tools/*`、`scripts/check-*`、`agents/maintain.mjs` | docs-index-initializer | 命令可复现、状态真实 |
