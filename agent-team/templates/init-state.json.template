@@ -3,6 +3,14 @@
   "project": "{{PROJECT_PATH}}",
   "updated_at": "{{ISO_TIME}}",
   "signoff": {"status": "pending", "by": "", "at": ""},
+  "verification": {
+    "mode": "independent",
+    "writer_roles": ["leader", "project-initializer", "team-initializer", "docs-index-initializer"],
+    "writer_sessions": ["{{S0_SESSION}}", "{{S1_SESSION}}", "{{S2_SESSION}}", "{{S3_SESSION}}"],
+    "verifier_role": "verifier",
+    "verifier_session": "{{VERIFIER_SESSION}}",
+    "self_audit_reason": ""
+  },
   "stages": [
     {"id": 0, "name": "assess-plan", "owner": "leader", "status": "pending", "artifacts": [], "gate": {"passed": false}},
     {"id": 1, "name": "project-docs", "owner": "project-initializer", "status": "pending", "artifacts": [], "gate": {"passed": false}},

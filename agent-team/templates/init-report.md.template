@@ -16,6 +16,17 @@
 
 > `delegated` 仅用于用户明确授权的测试/无人值守场景，必须在本行披露授权来源；无人类时保持 `pending`，阶段 4 置 `blocked`，不得伪造。
 
+## 独立验收
+| 项 | 值 |
+|---|---|
+| 模式 | {{VERIFY_MODE}}（independent / self-audit） |
+| 写者会话 | {{WRITER_SESSIONS}} |
+| 验证者角色/会话 | {{VERIFIER_ROLE}} / {{VERIFIER_SESSION}} |
+| 是否独立 | {{VERIFY_INDEPENDENT}}（独立 = 验证者会话不在写者会话中） |
+| self-audit 原因 | {{SELF_AUDIT_REASON}} |
+
+> `independent` 必须满足：验证者会话与写者会话不同、验证者角色不在写者角色中；做不到就写 `self-audit` 并说明原因，**不得声称独立验收**。
+
 ## 缺口与下一步
 {{GAPS_AND_NEXT}}
 
@@ -23,3 +34,4 @@
 - 每阶段有结论；缺口显式；0 占位符。
 - 引用占位符/坏样例时用文字描述（如「双花括号占位符」「TODO 字样」），不写字面样例，避免 check-placeholders 自指误报。
 - `check-docs.py --with-report` 必须 PASS；签收状态与 `agents/init-state.json` 的 `signoff` 一致。
+- 独立验收字段与 `agents/init-state.json` 的 `verification` 一致；`independent` 时验证者会话不能等于任何写者会话。
