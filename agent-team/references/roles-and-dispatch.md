@@ -31,6 +31,7 @@
 - 每个 Owner 对应一份**对象认知落点**（架构页 / 索引 / 契约文档）。派发时给路径，不给结论摘要。
 - 空缺领域先走 `subagent`；同一领域出现 **≥3 次**派发、且明显跨任务时，才升格为常驻 Owner。
 - 名额口径必须写清**含不含 Lead**（例如"每个 Team 非退役 roster 条目上限，不含 Lead"）。口径不明会导致两套编制数并存。
+- 每个 Owner 有一个**个人工作区**（默认 `agents/members/<member>/`；项目已有 `agents/roles/<role>/` 时复用同一目录 + `WORKSPACE.md`）；派发时把路径放进 briefing。详见 [member-workspace.md](member-workspace.md)。
 
 ## 4. 编制维护
 
@@ -55,6 +56,7 @@
 边界：<不许碰什么；哪些操作要 Ask First>
 验收：<可执行的判据 + 产物落点>
 对象认知：<读这几份文档/索引，不要 grep 全貌>
+个人工作区：<agents/members/<member>/README.md；没有就先建>
 写域：<产物级前缀>
 ```
 
@@ -74,7 +76,7 @@
 
 组织文档、登记册、索引这类"多人想改同一行"的文件，由 **Lead 单写**。Owner 通过**回报**更新自己那一行，不直接编辑。并行写同一文件必然冲突，靠"谁先提交"解决只会制造静默覆盖。
 
-Owner 可自由维护**自己领域的产物报告**（`artifacts/verify/<owner>-*.md`），那是按产物划分的自由写区。
+Owner 可自由维护**自己领域的产物报告**（`artifacts/verify/<owner>-*.md`），那是按产物划分的自由写区。成员个人工作区由本人单写；`agents/org.json`、roster、索引仍由 Lead 单写。
 
 ## 8. 陈旧上下文：最贵的团队故障
 
@@ -139,6 +141,7 @@ Owner 可自由维护**自己领域的产物报告**（`artifacts/verify/<owner>
 收口时：
 
 - [ ] 名册、任务板、磁盘产物三者一致；
+- [ ] 成员工作区 README/WORKSPACE 已更新（当前焦点、交接、未决问题）；
 - [ ] 完成的任务已退役或明确保留理由；
 - [ ] 所有"已交付"都能 `Test-Path` 到；
 - [ ] 结论已按 [evidence-discipline.md](evidence-discipline.md) 落盘。

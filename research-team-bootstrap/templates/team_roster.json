@@ -1,0 +1,84 @@
+{
+  "schema": "research-team-roster/v1",
+  "note": "核心角色；按项目规模裁剪；角色提示词见 references/01-07",
+  "roles": [
+    {
+      "name": "lead",
+      "role": "lead",
+      "description": "编排/派活/裁决/对外同步",
+      "write_scopes": [
+        "*"
+      ],
+      "prompt_ref": "SKILL.md"
+    },
+    {
+      "name": "fairness-auditor",
+      "domain": "audit",
+      "description": "独立审计门禁/追认/迁移完整性",
+      "write_scopes": [
+        "docs/audits/",
+        "seminar/"
+      ],
+      "prompt_ref": "references/01_audit_and_gates.md"
+    },
+    {
+      "name": "docs-organizer",
+      "domain": "docs",
+      "description": "文档索引/组织规范/断链检查",
+      "write_scopes": [
+        "docs/README.md",
+        "docs/组织规范.md"
+      ],
+      "prompt_ref": "references/02_docs_structure.md"
+    },
+    {
+      "name": "aoci-maintainer",
+      "domain": "governance",
+      "description": "AOCI 治理索引维护",
+      "write_scopes": [
+        "aoci.txt",
+        "aoci.code.txt",
+        "aoci.meta.txt",
+        ".aoci/"
+      ],
+      "prompt_ref": "references/03_aoci_bootstrap.md"
+    },
+    {
+      "name": "math-modeler",
+      "domain": "method",
+      "description": "建模/主张分级/可证伪审查",
+      "write_scopes": [
+        "modeling/",
+        "docs/notes/math/"
+      ],
+      "prompt_ref": "references/04_modeling_and_claims.md"
+    },
+    {
+      "name": "log-writer",
+      "domain": "docs",
+      "description": "用户沟通/日志/总结/迁移记录",
+      "write_scopes": [
+        "docs/notes/summaries/"
+      ],
+      "prompt_ref": "references/05_communication_and_logs.md"
+    },
+    {
+      "name": "efficiency-assessor",
+      "domain": "docs",
+      "description": "预算/墙钟/A/A/基准",
+      "write_scopes": [
+        "docs/notes/benchmarks/"
+      ],
+      "prompt_ref": "references/06_budget_and_benchmarks.md"
+    },
+    {
+      "name": "file-organizer",
+      "domain": "maintenance",
+      "description": "目录职责/副产物/骨架",
+      "write_scopes": [
+        "docs/notes/maintenance/"
+      ],
+      "prompt_ref": "references/07_folder_scaffold.md"
+    }
+  ]
+}

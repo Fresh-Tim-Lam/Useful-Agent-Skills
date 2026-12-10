@@ -1,9 +1,11 @@
 ---
-name: dsh-skill-library-maintenance
+name: skill-library-maintenance
 description: Use when adding, validating, promoting, or pruning skills in the user-level DSH skill library (`~/.agents/skills`) - covers the SKILL.md contract, the validator, and the portability test.
 ---
 
-# 维护 DSH 本地 skill 库
+# 维护用户级 skill 库
+
+> **元 skill**：约束本 skill 库本身（新增/校验/晋升/退役），不在项目运行期使用。
 
 库位置：**`~/.agents/skills`**（用户级，对所有项目生效）。
 库自身的说明在 [`.docs/README.md`](../.docs/README.md)；校验器在 `.tools/validate_skills.py`。

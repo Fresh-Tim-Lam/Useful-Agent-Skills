@@ -1,0 +1,52 @@
+# {{PROJECT_NAME}} — project context
+
+## 工作区
+
+- 根路径：`{{WORKSPACE}}`
+- 本工作区是**当前主线工作区**；历史/归档仓库：`{{ARCHIVE_REPO}}`（只读参考，不直接改动）。
+- 入口：`docs/workspace/PAPER_MAINLINE.md`（主线/保留清单）、`docs/workspace/TEAM_MIGRATION.md`（团队/协议）、`docs/workspace/MIGRATION_PLAN.md`（迁移状态）。
+
+## 与用户沟通（硬规则）
+
+- 按问题类型选结构：事实直接答；**过程/研究讲逻辑链**（起点→做了什么→为什么→结果→说明什么→下一步）；状态/决策才结论先行；概念从零讲。
+- 代号/术语第一次出现必须解释；数字必须带含义（是什么/单位/和谁比/好坏）；说明查了什么、没查什么。
+- **禁止牵强地一律“结论先行”**。
+- 配套用户级 skill：`plain-user-brief`。
+
+## 团队与写域
+
+- 核心角色与写域见 `docs/workspace/TEAM_MIGRATION.md`；每个 agent 只写自己片区。
+- 实验门禁：PreRun（机制先验/判据/预算）→ 审计 PASS → 执行 → A/A → 结果报告 → 追认。
+- 负结果保留；未经审计不得对外称“结论/最优/稳健”。
+
+## 目录职责（唯一口径）
+
+| 位置 | 职责 |
+|---|---|
+| `src/ scripts/ config/` | 代码与配置 |
+| `datas/` | 输入数据 |
+| `modeling/` | 建模文档唯一正本 |
+| `experiments/` | 实验批次（唯一输出/证据位置） |
+| `docs/workspace/` | 工作区元文档（主线/迁移/团队） |
+| `docs/specs/` | 规范/契约 |
+| `docs/preruns/ reports/ adoption/` | 预注册/报告/采纳 |
+| `docs/AUDIT/` | 审计规范 |
+| `docs/audits/` | 审计记录 |
+| `docs/notes/` | caliber/summaries/math/benchmarks/maintenance |
+| `team/` | agent 团队运行时（记忆/轨迹） |
+
+## 环境约定（Windows）
+
+- PowerShell 下运行 Python 前：`$env:PYTHONUTF8="1"`；
+- 中文 print 抛 `UnicodeEncodeError` 导致的 exit 1 ≠ 脚本失败，先核对产物；
+- Python 解释器：`{{PYTHON_PATH}}`（按新工作区实际填写）。
+
+## AOCI
+
+- 根 `aoci.txt/aoci.code.txt/aoci.meta.txt` + `.aoci/` 为治理资产；由 `aoci-maintainer` 统一维护，其他角色不手写。
+- 新工作区按 `docs/workspace/research-team-bootstrap/references/03_aoci_bootstrap.md` 走 Fresh Bootstrap；旧索引不直接当新库事实。
+
+## 备注
+
+- 本文件由 `research-team-bootstrap` 生成；具体项目信息请补齐 `（按实际情况补齐）` 占位符。
+- 项目内 `docs/specs/` 是权威；本模板只是种子，冲突时以项目内规范为准。

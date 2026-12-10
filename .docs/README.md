@@ -42,11 +42,18 @@ DSH 的用户级 skill root 有两个，rank 不同：
 ~/.agents/skills/
   .docs/
     README.md                     # 本文件：库的定位与维护规则（不是 skill）
+    SKILL-MAP.md                  # 技能边界/依赖/合并记录（选型前先查）
+    AGENT-METHOD.md               # Agent Team 方法族：项目层→团队层→L1
+    NAMING.md                     # 命名规范与改名记录
+    WRITING.md                    # skill 写作规范：触发/渐进披露/语言效率/验收
   .schema/
+    README.md                     # 目录说明
     validation-rules.md           # 校验规则说明（validator 的实际判据）
   .tools/
+    README.md                     # 目录说明
     validate_skills.py            # 校验器
   <skill-name>/
+    README.md                     # 必需：人类导航（链到 SKILL.md，不重复规则）
     SKILL.md                      # 必需：frontmatter + 短正文 + 指路
     references/*.md               # 细节：一个文件一个主题
 ```
@@ -90,7 +97,7 @@ python .tools/validate_skills.py <dir> ...   # 校验指定目录（可指向临
 
 退出码：`0` = 全部 PASS；`2` = 存在 FAIL。WARNING 只提示，不影响退出码。
 
-判据（详见 [.schema/validation-rules.md](.schema/validation-rules.md)）：
+判据（详见 [.schema/validation-rules.md](../.schema/validation-rules.md)）：
 
 - `SKILL.md` 存在且可读；
 - frontmatter 可解析，`name` / `description` 非空；
@@ -118,6 +125,7 @@ python .tools/validate_skills.py <dir> ...   # 校验指定目录（可指向临
 
 ## 维护纪律
 
+- 新增/合并前先查 [SKILL-MAP.md](SKILL-MAP.md)：同一触发场景必须能指出唯一首选。
 - 一个 skill 只解决一类任务；发现它在做两件事，就拆。
 - 主文件只增"指路"，不增细节；细节进 `references/`。
 - 改 reference 的文件名/结构后，同步主文件链接并重跑校验。

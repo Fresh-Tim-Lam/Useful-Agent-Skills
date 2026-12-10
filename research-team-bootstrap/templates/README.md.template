@@ -1,0 +1,62 @@
+<!--
+模板：工作区根 README（README.md.template）
+用法：复制到新工作区根目录并改名 README.md；把 {{...}} 占位符替换为实际值。
+约束：本模板不写死真实实验数字；示例数字一律标“示例”。
+-->
+
+# {{PROJECT_NAME}}（{{WORKSPACE_LABEL}}）
+
+> {{ONE_LINE_PURPOSE}}
+> **工作区**：`{{WORKSPACE_PATH}}`。如从旧库迁移，注明：旧库 `{{SOURCE_PATH}}` 保留完整历史、只读归档、不删文件。
+> **入口**：{{ENTRY_DOCS}}（如论文主线/迁移状态/团队协议/索引）。
+
+## 目录职责（唯一口径）
+
+| 目录/文件 | 职责 |
+|---|---|
+| `src/` `scripts/` `config/` | 代码与配置 |
+| `datas/` | 输入数据（规范数据集） |
+| `modeling/` | **建模文档唯一正本**（口径/假设/推导/附录） |
+| `experiments/` | 实验批次（run 脚本 + raw + 证据） |
+| `docs/` | 文档根：见 `docs/README.md` 总索引 |
+| `docs/workspace/` | 工作区元文档（主线/迁移/团队/旧库处置） |
+| `docs/specs/` | 规范/契约/手册（契约在 `contracts/`） |
+| `docs/preruns/` `docs/reports/` `docs/adoption/` | 预注册 / 结果报告 / 采纳记录 |
+| `docs/AUDIT/` `docs/audits/` | **审计规范** / **审计记录**（分置，不混放） |
+| `docs/notes/` | 口径、总结、主张审查、预算评估、维护记录 |
+| `team/` | agent 团队运行时（记忆/轨迹，通常 gitignored） |
+| `aoci*.txt` `.aoci/` | AOCI 根契约与治理资产（如启用） |
+
+> 规则：根目录只留入口文件（README/AGENTS/CLAUDE 等）；建模文档统一 `modeling/`；工作区元文档统一 `docs/workspace/`；审计规范/记录分置 `docs/AUDIT/` 与 `docs/audits/`。
+
+## 快速入口
+
+| 我想找… | 去这里 |
+|---|---|
+| 文档总索引 | [docs/README.md](docs/README.md) |
+| 论文主线 / 项目目标 | {{MAINLINE_DOC}} |
+| 工作区迁移 / 历史来源 | {{MIGRATION_DOC}} |
+| 团队分工与协议 | {{TEAM_SPEC_DOC}} |
+| 实验登记 / 数据账本 | {{LEDGER_DOCS}} |
+| 用户沟通硬规则 | {{COMMUNICATION_DOC}} |
+| 最近进展一页纸 | {{LATEST_SUMMARY_DOC}} |
+
+## 数据与口径（如有）
+
+> 只写“唯一口径 + 如何校验”；历史口径明确标“已废弃/历史，不得混引”。
+
+- 唯一数据口径：`{{DATASET_PATH}}`（sha256 `{{DATASET_SHA}}`）；
+- 校验：{{DATASET_CHECK_CMD}}；
+- 规则：新代码从统一入口取路径（如 `src/.../grid_path.py::current_grid()`），禁止手写数据集字面量。
+
+## 今日日志（由 log-writer 维护）
+
+> 一句话：{{TODAY_ONE_LINE}}
+> 明细见 `{{DAILY_LOG_PATH}}`；每日日志在实验账本/摘要索引中登记。
+
+## 维护规则
+
+1. 根 README 只放“入口/目录职责/维护规则”，不堆实验细节；
+2. 新增/移动/删除文档 → 同步 `docs/README.md` 与 `docs/组织规范.md`（docs-organizer）；
+3. 目录职责变更需 Lead 批准并更新本表；
+4. 模板/示例数字用占位符，不写死真实结果。
