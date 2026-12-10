@@ -16,8 +16,8 @@ whenToUse: 用户给一个文件夹/一句话“看这个操作/按这个初始�
 - `bootstrap/bootstrap.ps1`：建目录骨架、复制模板、生成团队占位、可选 git init；`-Mode auto|fresh|merge`（默认 auto：空=fresh、非空=merge，不覆盖）。
 - `bootstrap/scaffold.ps1`：只建目录骨架（无模板覆盖，适合已有工作区）。
 - `references/01–07`：审计/文档/AOCI/建模/沟通日志/预算/目录 七个角色的职责、流程、角色提示词。
-- [RUNBOOK](references/RUNBOOK.md)：新工作区 Lead 的 0→1 启动清单。
-- [设计/分工记录](references/00_kit_design.md)：包结构与各角色分工（内部参考）。
+- [RUNBOOK](RUNBOOK.md)：新工作区 Lead 的 0→1 启动清单。
+- [设计/分工记录](00_kit_design.md)：包结构与各角色分工（内部参考）。
 - `templates/`：AGENTS、README、docs README、日志、预算、team roster、memory 模板（Markdown 模板扩展名为 `.md.template`，避免被当普通文档解析）。
 
 ## 快速启动（新工作区 Lead）
@@ -39,13 +39,13 @@ whenToUse: 用户给一个文件夹/一句话“看这个操作/按这个初始�
 | 角色 | 职责 | 参考 |
 |---|---|---|
 | Lead | 编排/派活/最终裁决/同步 GitHub | 本 SKILL + RUNBOOK |
-| fairness-auditor | 独立审计门禁、追认 | [01](references/01_audit_and_gates.md) |
-| docs-organizer | 文档索引/结构/断链 | [02](references/02_docs_structure.md) |
-| aoci-maintainer | AOCI 治理索引 | [03](references/03_aoci_bootstrap.md) |
-| math-modeler | 建模与主张审查 | [04](references/04_modeling_and_claims.md) |
-| log-writer | 用户沟通/日志/总结 | [05](references/05_communication_and_logs.md) |
-| efficiency-assessor | 预算/墙钟/基准 | [06](references/06_budget_and_benchmarks.md) |
-| file-organizer | 目录结构/副产物清理 | [07](references/07_folder_scaffold.md) |
+| fairness-auditor | 独立审计门禁、追认 | [01](01_audit_and_gates.md) |
+| docs-organizer | 文档索引/结构/断链 | [02](02_docs_structure.md) |
+| aoci-maintainer | AOCI 治理索引 | [03](03_aoci_bootstrap.md) |
+| math-modeler | 建模与主张审查 | [04](04_modeling_and_claims.md) |
+| log-writer | 用户沟通/日志/总结 | [05](05_communication_and_logs.md) |
+| efficiency-assessor | 预算/墙钟/基准 | [06](06_budget_and_benchmarks.md) |
+| file-organizer | 目录结构/副产物清理 | [07](07_folder_scaffold.md) |
 
 ## 硬规则（新团队必须继承）
 

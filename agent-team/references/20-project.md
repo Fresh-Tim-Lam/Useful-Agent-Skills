@@ -8,7 +8,7 @@
 1. 建一级目录骨架；每个目录写 `README.md`；docs/team、docs/tools、docs/decisions 三份子目录 README 用对应模板生成。
 2. 写根 `README.md`：项目是什么、如何与 agent 协作、入口链接。
 3. 写 `docs/README.md`：全部文档的登记与职责。
-4. 按 [../templates/](../templates/) 生成 15 份文档中的入口/目录/运行/工具/记录组；删不适用章节。
+4. 按 [../templates/](../templates/) 生成 15 份文档中的入口/目录/运行/工具/记录组；项目层附录见 [project/README.md](project/README.md)（原 `index-first-project-kickoff` 并入：目录/索引/图示/团队契约）。
 5. 阶段 1 交付跑 [../scripts/check-placeholders.py](../scripts/check-placeholders.py)；最终态 [../scripts/check-docs.py](../scripts/check-docs.py) 留到阶段 4。
 
 ## 15 份文档规范（按组）

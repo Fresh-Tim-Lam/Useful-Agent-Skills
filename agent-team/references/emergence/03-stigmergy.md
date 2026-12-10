@@ -1,7 +1,7 @@
 # 03 机制 M3：痕迹反馈（Stigmergy）
 
 > 机制 ID：M3。默认 `off`。`shadow` = 只写痕迹、不注入；`active` = 痕迹参与注入与检索。
-> 指标定义见 [02-fitness.md](02-fitness.md)；模板 schema 见 [../templates/trace-entry.schema.json](../templates/trace-entry.schema.json)。
+> 指标定义见 [02-fitness.md](02-fitness.md)；模板 schema 见 [../templates/trace-entry.schema.json](../../templates/emergence/trace-entry.schema.json)。
 > 基座：写域/证据/成员工作区见 `agent-team`；本文件只写 M3 痕迹机制。
 
 ## 1. 目的

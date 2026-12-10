@@ -32,9 +32,9 @@ whenToUse: 新项目 0→1 初始化；存量项目只上索引；把该范式�
 
 | 工具 | 承载哪份契约 | 参考 |
 |---|---|---|
-| **Covenant** | 图示契约：`.cvn.yaml` 唯一事实源 + 确定性自包含 HTML/SVG 看板 + 批注 + 补丁门禁；**看板是架构一致性的校验基准** | [references/covenant.md](references/covenant.md) |
-| **AOCI** | 索引契约：FRAS 认知层（MCP），Git 版本绑定，机器只维护哈希 | [references/aoci.md](references/aoci.md) |
-| **XERJ** | 底层检索：混合检索（BM25+向量+Rerank）供 Indexer 使用 | [references/xerj.md](references/xerj.md) |
+| **Covenant** | 图示契约：`.cvn.yaml` 唯一事实源 + 确定性自包含 HTML/SVG 看板 + 批注 + 补丁门禁；**看板是架构一致性的校验基准** | [references/covenant.md](covenant.md) |
+| **AOCI** | 索引契约：FRAS 认知层（MCP），Git 版本绑定，机器只维护哈希 | [references/aoci.md](aoci.md) |
+| **XERJ** | 底层检索：混合检索（BM25+向量+Rerank）供 Indexer 使用 | [references/xerj.md](xerj.md) |
 
 > 分层：Covenant（图示/看板）→ AOCI（模块级高层摘要）→ XERJ（底层检索）。
 
@@ -51,30 +51,30 @@ whenToUse: 新项目 0→1 初始化；存量项目只上索引；把该范式�
 开发团队（混合角色 + 其他成员）｜研讨小组（可能多个）｜辅助人员
 ```
 
-> 规则全集与恢复依据见 [references/team-model-draft-v0.md](references/team-model-draft-v0.md)（**用户原话逐字保存，冲突时以原话为准**）。
+> 规则全集与恢复依据见 [references/team-model-draft-v0.md](team-model-draft-v0.md)（**用户原话逐字保存，冲突时以原话为准**）。
 
 ## 六步落地
 
 1. **事实清单对齐**（先问后做）：项目名/技术栈/包管理/是否打包/双语/项目性质/语言习惯/已有约束/**是否多 Agent 团队**/**是否有架构边界需求**。
-2. **建骨架**：把 [kickoff-prompt.md](references/kickoff-prompt.md) 整段复制给新项目 Agent，按 9 步执行。
-3. **装工具链（必需）**：Covenant（[covenant.md](references/covenant.md)）出架构看板作一致性基准；AOCI（[aoci.md](references/aoci.md)）建 FRAS 索引；XERJ（[xerj.md](references/xerj.md)）作 Indexer 底层检索。
+2. **建骨架**：把 [kickoff-prompt.md](kickoff-prompt.md) 整段复制给新项目 Agent，按 9 步执行。
+3. **装工具链（必需）**：Covenant（[covenant.md](covenant.md)）出架构看板作一致性基准；AOCI（[aoci.md](aoci.md)）建 FRAS 索引；XERJ（[xerj.md](xerj.md)）作 Indexer 底层检索。
 4. **索引基线**：索引锚点 = **文件夹（模块）**，不是单个文件——文件夹 README 承载模块语料，文件级 FRAS 降为可选；改文件后**先 `index --write` 再 verify**。
-5. **团队契约**：多 Agent 时把 [team-contract.md](references/team-contract.md) 复制为根 `AGENTS.md`（分层模型 + L1–L12 + L0–L6 阶梯 + A1–A8 审计 + 记忆机制）；组织模型以 [team-model-draft-v0.md](references/team-model-draft-v0.md) 用户原话为准。
-6. **验收**：跑 [kickoff-prompt.md](references/kickoff-prompt.md) 末尾的自检清单；交互功能加真实浏览器剧本（L5）；**用户点检通过才算完成**。
+5. **团队契约**：多 Agent 时把 [team-contract.md](team-contract.md) 复制为根 `AGENTS.md`（分层模型 + L1–L12 + L0–L6 阶梯 + A1–A8 审计 + 记忆机制）；组织模型以 [team-model-draft-v0.md](team-model-draft-v0.md) 用户原话为准。
+6. **验收**：跑 [kickoff-prompt.md](kickoff-prompt.md) 末尾的自检清单；交互功能加真实浏览器剧本（L5）；**用户点检通过才算完成**。
 
 ## 路由表
 
 | 要做的事 | 读哪个 |
 |---|---|
-| 可直接粘贴的 9 步初始化 Prompt | [references/kickoff-prompt.md](references/kickoff-prompt.md) |
-| **团队分层模型（用户原话草稿，恢复依据）** | [references/team-model-draft-v0.md](references/team-model-draft-v0.md) |
-| AGENTS.md 团队契约模板（可复制） | [references/team-contract.md](references/team-contract.md) |
-| 范式宣言：为什么、代价、不适用场景 | [references/paradigm-declaration.md](references/paradigm-declaration.md) |
-| 范式规范：三契约细则、判定编号、模板 | [references/paradigm-spec.md](references/paradigm-spec.md) |
-| 工具链：Covenant 图示契约/看板 | [references/covenant.md](references/covenant.md) |
-| 工具链：AOCI 索引（FRAS/MCP） | [references/aoci.md](references/aoci.md) |
-| 工具链：XERJ 底层检索 | [references/xerj.md](references/xerj.md) |
-| 实战教训 E1–E8 与反模式 | [references/lessons.md](references/lessons.md) |
+| 可直接粘贴的 9 步初始化 Prompt | [references/kickoff-prompt.md](kickoff-prompt.md) |
+| **团队分层模型（用户原话草稿，恢复依据）** | [references/team-model-draft-v0.md](team-model-draft-v0.md) |
+| AGENTS.md 团队契约模板（可复制） | [references/team-contract.md](team-contract.md) |
+| 范式宣言：为什么、代价、不适用场景 | [references/paradigm-declaration.md](paradigm-declaration.md) |
+| 范式规范：三契约细则、判定编号、模板 | [references/paradigm-spec.md](paradigm-spec.md) |
+| 工具链：Covenant 图示契约/看板 | [references/covenant.md](covenant.md) |
+| 工具链：AOCI 索引（FRAS/MCP） | [references/aoci.md](aoci.md) |
+| 工具链：XERJ 底层检索 | [references/xerj.md](xerj.md) |
+| 实战教训 E1–E8 与反模式 | [references/lessons.md](lessons.md) |
 
 ## 三条最容易翻车的
 
@@ -98,7 +98,7 @@ whenToUse: 新项目 0→1 初始化；存量项目只上索引；把该范式�
 - **局部自治**：cosmetic 自动过、material 人确认、breaking 强制人批，是审批分级，不是模块 Agent 自主决策。
 - **审计覆盖**：A1–A8 对应部分派发不变量；不变量 L2/L6/L8/L11/L12 仍无自动审计，靠 Lead/Review 人工判定。
 
-> 这些缺口要补，应按"先定义可判定指标、再进规范"的顺序（见 [paradigm-spec.md](references/paradigm-spec.md) 的铁规），不要靠改表格措辞假装已覆盖。
+> 这些缺口要补，应按"先定义可判定指标、再进规范"的顺序（见 [paradigm-spec.md](paradigm-spec.md) 的铁规），不要靠改表格措辞假装已覆盖。
 
 ## 剪枝
 

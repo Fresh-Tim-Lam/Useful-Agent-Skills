@@ -1,17 +1,17 @@
 # 09 模板索引与实例化
 
-> 模板都在 [../templates/](../templates/) 下，设计目标：**复制即可用**，不依赖本仓库路径、不引用本 skill 的文件名作为运行依赖（复制后可以独立存在）。
+> 模板都在 [../templates/](../../templates/emergence/) 下，设计目标：**复制即可用**，不依赖本仓库路径、不引用本 skill 的文件名作为运行依赖（复制后可以独立存在）。
 > 基座：基础团队契约/成员工作区/证据格式用 `agent-team`；本包只提供涌现层模板。
 
 ## 1. 模板清单
 
 | 模板 | 复制到项目哪里 | 作用 | 初始化时必改 |
 |---|---|---|---|
-| [AGENTS.addendum.md](../templates/AGENTS.addendum.md) | 追加到项目 `AGENTS.md` 末尾 | 团队契约的涌现层追加段：机制开关、认领、痕迹、评审、拓扑、回滚 | M2=`measure`、其余 `off`；生态位表；SLA 与阈值 |
-| [metrics.yaml](../templates/metrics.yaml) | 项目根目录（或 `.chorus/`） | 指标字典 + 基线 + 机制开关 + 策略表的唯一事实源 | `project`；`task_classes`；基线留空；owner |
-| [review-protocol.md](../templates/review-protocol.md) | 项目 `docs/` 或 `.chorus/` | 评审 payload、盲评、检查单、verdict、分歧与反共谋 | quorum 表；检查单条目；审计比例 |
-| [trace-entry.schema.json](../templates/trace-entry.schema.json) | `.chorus/traces/` 旁 | 痕迹条目 JSON Schema（可见性/TTL/优先级/supersede） | 一般不用改；扩展字段用 `meta` |
-| [experiment-log.md](../templates/experiment-log.md) | 项目 `docs/` 或 `.chorus/` | 机制灰度实验的预注册与结论记录 | 清空示例；每实验一块 |
+| [AGENTS.addendum.md](../../templates/emergence/AGENTS.addendum.md) | 追加到项目 `AGENTS.md` 末尾 | 团队契约的涌现层追加段：机制开关、认领、痕迹、评审、拓扑、回滚 | M2=`measure`、其余 `off`；生态位表；SLA 与阈值 |
+| [metrics.yaml](../../templates/emergence/metrics.yaml) | 项目根目录（或 `.chorus/`） | 指标字典 + 基线 + 机制开关 + 策略表的唯一事实源 | `project`；`task_classes`；基线留空；owner |
+| [review-protocol.md](../../templates/emergence/review-protocol.md) | 项目 `docs/` 或 `.chorus/` | 评审 payload、盲评、检查单、verdict、分歧与反共谋 | quorum 表；检查单条目；审计比例 |
+| [trace-entry.schema.json](../../templates/emergence/trace-entry.schema.json) | `.chorus/traces/` 旁 | 痕迹条目 JSON Schema（可见性/TTL/优先级/supersede） | 一般不用改；扩展字段用 `meta` |
+| [experiment-log.md](../../templates/emergence/experiment-log.md) | 项目 `docs/` 或 `.chorus/` | 机制灰度实验的预注册与结论记录 | 清空示例；每实验一块 |
 
 ## 2. 实例化步骤（30 分钟内可完成）
 

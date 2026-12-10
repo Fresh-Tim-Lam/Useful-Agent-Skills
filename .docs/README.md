@@ -58,6 +58,8 @@ DSH 的用户级 skill root 有两个，rank 不同：
     references/*.md               # 细节：一个文件一个主题
 ```
 
+- 当前 skill 数：**6**：`agent-team`（含 `references/project|research|emergence/` 三个嵌套附录）+ `backprop-learning`、`engineering-code-style`、`modern-web-guidance`、`plain-user-brief`、`skill-library-maintenance`。
+
 - 每个 skill 一个目录；**目录名 = frontmatter `name` = kebab-case**。
 - 本库**只收目录包**（`<dir>/SKILL.md`）。DSH 也支持根目录下的扁平 `*.md` skill，但本库不收：目录包才能携带 `references/`。混入扁平文件会被校验器判 FAIL。
 - 以 `.` 开头的目录（`.docs`、`.schema`、`.tools`）是库自身资产，不是 skill，校验器跳过。

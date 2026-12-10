@@ -38,7 +38,7 @@ whenToUse: 为一个 AI-agent 优先的项目设计团队元规范；给现有 a
 |---|---|---|---|
 | L0 可靠性 | 三契约、验收阶梯、审计、写域隔离、测量密封、证据回溯 | skill `index-first-project-kickoff` + `agent-team` | **只按 name 引用，不复制规则** |
 | L1 涌现 | 六个机制 + 指标字典 + 状态机 + 灰度/回滚 | 本 skill | 主体 |
-| L2 项目实例 | 生态位、任务类、阈值、权重、开关、基线值 | 项目团队契约 + 指标文件 | 用 [templates/](references/09-templates.md) 直接复制 |
+| L2 项目实例 | 生态位、任务类、阈值、权重、开关、基线值 | 项目团队契约 + 指标文件 | 用 [templates/](09-templates.md) 直接复制 |
 
 > 顺序硬约束：**L0 不通过，不装 L1；L1 进入 active，必须已有 L0 的验收与审计在跑。**
 
@@ -50,12 +50,12 @@ whenToUse: 为一个 AI-agent 优先的项目设计团队元规范；给现有 a
 
 | # | 机制 | 新增的决策自由度（Δ） | 主指标 | 默认 |
 |---|---|---|---|---|
-| M1 | [自组织与任务认领](references/01-organisms.md) | 谁做什么：个体按生态位认领，Lead 只处理例外 | G06/G07/G05 | off |
-| M2 | [群体适应度](references/02-fitness.md) | 团队好坏的判定口径（只测不奖） | G01–G04 | measure |
-| M3 | [痕迹反馈 stigmergy](references/03-stigmergy.md) | 协调信息落在环境里，不靠点对点转述 | G13（G14 仅观测） | off |
-| M4 | [共识与互评](references/04-consensus.md) | 验收与晋升由谁裁决：同行 quorum | G09/G20 | off |
-| M5 | [个体策略更新](references/05-policy-update.md) | 派发/记忆/角色/模板/路由如何随经验改变 | G01/G02 切片 + G24 | off |
-| M6 | [通信拓扑](references/06-topology.md) | 消息怎么走：hub/mesh/分组/看板 | G22（G11 仅观测） | off（行为=hub） |
+| M1 | [自组织与任务认领](01-organisms.md) | 谁做什么：个体按生态位认领，Lead 只处理例外 | G06/G07/G05 | off |
+| M2 | [群体适应度](02-fitness.md) | 团队好坏的判定口径（只测不奖） | G01–G04 | measure |
+| M3 | [痕迹反馈 stigmergy](03-stigmergy.md) | 协调信息落在环境里，不靠点对点转述 | G13（G14 仅观测） | off |
+| M4 | [共识与互评](04-consensus.md) | 验收与晋升由谁裁决：同行 quorum | G09/G20 | off |
+| M5 | [个体策略更新](05-policy-update.md) | 派发/记忆/角色/模板/路由如何随经验改变 | G01/G02 切片 + G24 | off |
+| M6 | [通信拓扑](06-topology.md) | 消息怎么走：hub/mesh/分组/看板 | G22（G11 仅观测） | off（行为=hub） |
 
 **Δ 必须写出来**：每个机制上线前在实验日志里填"新增了什么自由度、预期收益、新失效模式"。写不出，说明它只是换个姿势开更多会——不上。
 **M2 是测量底座**：默认开启（采集）但不计入"已上线涌现机制"数量；汇报时把测量能力与机制上线分开说。
@@ -74,7 +74,7 @@ whenToUse: 为一个 AI-agent 优先的项目设计团队元规范；给现有 a
 
 - **先测量后放权**：没有 `stable` 级指标基线，任何机制不得进 active。
 - **默认关闭、逐项启用**：M2 采集默认开、其余机制默认关；一次只灰度一个任务类、一个机制、一个变量。
-- **kill switch**：全包唯一键 `mechanisms.<id>.state`，置 `off` 即回滚；不得需要改代码、删数据。M5 另有 `apply_mode`，M6 另有 `preset`/`per_class`（见 [references/02-fitness.md](references/02-fitness.md) §7）。
+- **kill switch**：全包唯一键 `mechanisms.<id>.state`，置 `off` 即回滚；不得需要改代码、删数据。M5 另有 `apply_mode`，M6 另有 `preset`/`per_class`（见 [references/02-fitness.md](02-fitness.md) §7）。
 
 ## 指标分级与门禁
 
@@ -84,7 +84,7 @@ whenToUse: 为一个 AI-agent 优先的项目设计团队元规范；给现有 a
 | experimental | 有公式但噪声/LLM 依赖，需配对与多样本 | 只做观测与实验结论，**不得做门禁** |
 | unsupported | DSH 当前无数据源 | 只能人工抽样，报告写"未核实" |
 
-每个指标必须有：定义、公式或采集方式、数据源、owner、基线、反 gaming。**算不出来就标 experimental，不要写成检查项**——伪造可判定性比没有指标更糟。唯一定义处是 [references/02-fitness.md](references/02-fitness.md)，其它文件只引 ID。
+每个指标必须有：定义、公式或采集方式、数据源、owner、基线、反 gaming。**算不出来就标 experimental，不要写成检查项**——伪造可判定性比没有指标更糟。唯一定义处是 [references/02-fitness.md](02-fitness.md)，其它文件只引 ID。
 
 ## 不伪造涌现（发布门槛）
 
@@ -102,24 +102,24 @@ whenToUse: 为一个 AI-agent 优先的项目设计团队元规范；给现有 a
 
 | 要做的事 | 读 |
 |---|---|
-| 为什么需要、边界、术语表、Δ 账本、adopt/experimental/rejected 判定表 | [references/00-positioning.md](references/00-positioning.md) |
-| M1 生态位、认领、局部自治、淘汰 | [references/01-organisms.md](references/01-organisms.md) |
-| M2 指标字典（唯一定义处）、基线、权重、反作弊 | [references/02-fitness.md](references/02-fitness.md) |
-| M3 痕迹介质、可见性、TTL/衰减、注入预算 | [references/03-stigmergy.md](references/03-stigmergy.md) |
-| M4 quorum、盲评、声誉、冲突裁决 | [references/04-consensus.md](references/04-consensus.md) |
-| M5 经验→派发/记忆/角色/模板的更新规则 | [references/05-policy-update.md](references/05-policy-update.md) |
-| M6 拓扑预设、hops、带宽、Lead 瓶颈 | [references/06-topology.md](references/06-topology.md) |
-| DSH Agent Teams 工具映射与能力缺口 | [references/07-dsh-mapping.md](references/07-dsh-mapping.md) |
-| 落地顺序、灰度、回滚、治理 | [references/08-adoption.md](references/08-adoption.md) |
-| 模板索引与实例化步骤 | [references/09-templates.md](references/09-templates.md) |
+| 为什么需要、边界、术语表、Δ 账本、adopt/experimental/rejected 判定表 | [references/00-positioning.md](00-positioning.md) |
+| M1 生态位、认领、局部自治、淘汰 | [references/01-organisms.md](01-organisms.md) |
+| M2 指标字典（唯一定义处）、基线、权重、反作弊 | [references/02-fitness.md](02-fitness.md) |
+| M3 痕迹介质、可见性、TTL/衰减、注入预算 | [references/03-stigmergy.md](03-stigmergy.md) |
+| M4 quorum、盲评、声誉、冲突裁决 | [references/04-consensus.md](04-consensus.md) |
+| M5 经验→派发/记忆/角色/模板的更新规则 | [references/05-policy-update.md](05-policy-update.md) |
+| M6 拓扑预设、hops、带宽、Lead 瓶颈 | [references/06-topology.md](06-topology.md) |
+| DSH Agent Teams 工具映射与能力缺口 | [references/07-dsh-mapping.md](07-dsh-mapping.md) |
+| 落地顺序、灰度、回滚、治理 | [references/08-adoption.md](08-adoption.md) |
+| 模板索引与实例化步骤 | [references/09-templates.md](09-templates.md) |
 
 ## 最小启动路径
 
 1. 按 name 加载 L0：`index-first-project-kickoff` + `agent-team`，项目契约先落地。
-2. 复制 [AGENTS 追加段](templates/AGENTS.addendum.md) 到项目 `AGENTS.md`：M2 采集开、其余机制 `off`（M6 off 时行为=hub）。
-3. 复制 [metrics.yaml](templates/metrics.yaml) 作唯一指标/开关事实源，基线留空。
+2. 复制 [AGENTS 追加段](../../templates/emergence/AGENTS.addendum.md) 到项目 `AGENTS.md`：M2 采集开、其余机制 `off`（M6 off 时行为=hub）。
+3. 复制 [metrics.yaml](../../templates/emergence/metrics.yaml) 作唯一指标/开关事实源，基线留空。
 4. 跑 measure 期：≥10 个同类任务的 G02/G03/G05/G08 基线，填进 metrics.yaml（G01 待 M4 上线后回填）。
-5. 只挑一个机制进 shadow，按 [实验日志](templates/experiment-log.md) 预注册。
+5. 只挑一个机制进 shadow，按 [实验日志](../../templates/emergence/experiment-log.md) 预注册。
 6. 达到 active 判据再放权；任何异常先冻结再复盘。
 
 ## 反模式

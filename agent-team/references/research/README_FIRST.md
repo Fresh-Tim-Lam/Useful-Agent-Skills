@@ -44,7 +44,7 @@ powershell -File bootstrap/bootstrap.ps1 -Workspace "<当前工作区>" -Mode au
 
 ## 第 3 步：配置 AOCI / XERJ（按 08）
 
-读 [工具配置](references/08_tooling_setup.md)：
+读 [工具配置](08_tooling_setup.md)：
 
 - AOCI：确认根 aoci*.txt / .aoci/；没有就按 `references/03_aoci_bootstrap.md` 走 Fresh Bootstrap；
 - XERJ：确认代码检索 MCP 是否可用；可用则登记仓库，不可用则写 `docs/workspace/TOOLING_STATUS.md` 待办；

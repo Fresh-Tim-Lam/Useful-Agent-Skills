@@ -18,10 +18,10 @@
 
 | name | 领域 | 职责 | 备注 |
 |---|---|---|---|
-| `agent-team` | 工程团队 | 阶段 A 建队（org.json/角色/写域/路由/校验器）+ 阶段 B 运行（派发/测量/单向门/验收/证据/成员工作区/手动节拍） | 合并原 `agent-team-bootstrap` + `agent-team-governance` |
-| `agent-team-emergence-spec` | 群体智能 | 六机制/指标/灰度/回滚 | 原 `chorus-meta-spec`，已泛化 |
-| `research-team-bootstrap` | 科研团队 | 科研工作区 + 7 角色 + AOCI/XERJ/门禁 | 与工程团队包并列 |
-| `index-first-project-kickoff` | 项目 | 目录/索引/图示/团队契约/验收阶梯 | `index-first` 是方法名 |
+| `agent-team` | 工程团队 | 初始化战役（五阶段）+ 项目层/科研/涌现嵌套附录 | 合并原 `agent-team-bootstrap` + `agent-team-governance`；2026-12-12 并入 `index-first-project-kickoff`、`research-team-bootstrap`、`agent-team-emergence-spec` |
+| ~~`agent-team-emergence-spec`~~ | 群体智能 | 六机制/指标/灰度/回滚 | 原 `chorus-meta-spec`；已并入 `agent-team/references/emergence/`，归档 `docs/archive/skills/` |
+| ~~`research-team-bootstrap`~~ | 科研团队 | 科研工作区 + 7 角色 + AOCI/XERJ/门禁 | 已并入 `agent-team/references/research/`，归档 `docs/archive/skills/` |
+| ~~`index-first-project-kickoff`~~ | 项目 | 目录/索引/图示/团队契约/验收阶梯 | `index-first` 是方法名；已并入 `agent-team/references/project/`，归档 `docs/archive/skills/` |
 | `backprop-learning` | 学习 | 预测→对照→纠错 | 通用 |
 | `engineering-code-style` | 代码 | 工程化风格/兼容层/防漏 | 通用 |
 | `modern-web-guidance` | 前端 | 现代 Web 平台最佳实践 CLI 适配 | 上游产品名 |
@@ -36,10 +36,11 @@
 | 2026-12-09 | `dsh-skill-library-maintenance` | `skill-library-maintenance` | 同上 |
 | 2026-12-09 | `chorus-meta-spec` | `agent-team-emergence-spec` | 项目代号限定过窄；泛化为 agent team 涌现层 |
 | 2026-12-09 | `agent-team-bootstrap` + `agent-team-governance` | `agent-team` | 同一对象的建队与运行，合并为一个入口、两个阶段 |
+| 2026-12-12 | `index-first-project-kickoff` / `research-team-bootstrap` / `agent-team-emergence-spec` | `agent-team` 嵌套附录 | 合并为唯一入口：project/research/emergence 三个嵌套附录；旧目录归档 |
 
 ## 4. 待评估
 
-- `index-first-project-kickoff`：四段偏长，但 `index-first` 是方法名、`project` 限定用途；暂不改。
+- 无（原 `index-first-project-kickoff` 已并入 `agent-team`，名字问题消失）。
 
 ## 5. 新 skill 命名检查
 

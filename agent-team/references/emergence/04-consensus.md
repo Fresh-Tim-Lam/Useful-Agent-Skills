@@ -1,7 +1,7 @@
 # 04 机制 M4：共识与同行互评
 
 > 机制 ID：M4。默认 `off`。`shadow` = 评审并行记录、但不阻断验收；`active` = 评审结论进入验收/晋升。
-> 指标定义见 [02-fitness.md](02-fitness.md)；协议模板见 [../templates/review-protocol.md](../templates/review-protocol.md)。
+> 指标定义见 [02-fitness.md](02-fitness.md)；协议模板见 [../templates/review-protocol.md](../../templates/emergence/review-protocol.md)。
 > 基座：风险分级/验收/证据见 `agent-team`；本文件只写 M4 的 quorum/盲评增量。
 
 ## 1. 目的
@@ -17,7 +17,7 @@
 - 评审包（payload）：任务验收标准、diff/产物路径、evidence、gate 结果、声明（作者自述"已完成什么"）；
 - 风险分级：沿用 L0 的风险级（R0 低 / R1 中 / R2 高 / R3 不可逆）；
 - 评审员池：成员 × 领域 × 当前负荷 × 历史评审记录；
-- quorum 表与评审检查单（项目指标文件 / [review-protocol](../templates/review-protocol.md)）。
+- quorum 表与评审检查单（项目指标文件 / [review-protocol](../../templates/emergence/review-protocol.md)）。
 
 ## 3. 机制
 

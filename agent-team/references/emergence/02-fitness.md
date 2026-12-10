@@ -345,7 +345,7 @@ F = Σ w_i · z_i        z_i = (x_i − baseline_mean_i) / baseline_sd_i，方�
 ## 6. 最小 DSH 实现
 
 1. **事件日志** `.chorus/metrics/events.jsonl`：每行一个 JSON，字段 `{ts, kind, task, owner, class, note}`；`kind ∈ {task_ready, claim, heartbeat, work, reopen, review, gate, complete, release}`；追加不改写，git 跟踪；
-2. 项目指标文件 `metrics.yaml` 存指标字典副本（从 [../templates/metrics.yaml](../templates/metrics.yaml) 复制）、基线、机制开关、权重；
+2. 项目指标文件 `metrics.yaml` 存指标字典副本（从 [../templates/metrics.yaml](../../templates/emergence/metrics.yaml) 复制）、基线、机制开关、权重；
 3. 计算方式：能用手算/脚本就用；不写死工具，优先 `team_snapshot` 导出 + 简单脚本；
 4. 评审与 gate 结果必须落盘（任务 evidence 或事件日志），否则 G01/G04/G09 降为 unsupported；
 5. `team_trajectory` 作为交叉核对源（写文件、跑 gate、claim 等），不替代事件日志。

@@ -9,9 +9,9 @@
 |---|---|---|
 | 初始化常驻工程团队（项目骨架/文档、org.json/角色/工作区、索引/工具、验收） | [agent-team](../agent-team/SKILL.md) | 多阶段、多 agent；初始化完成后团队读目标项目 `docs/team/*` 与 `AGENTS.md`，不再读 skill |
 | 团队日常运行（派发/测量/单向门/验收/证据/成员工作区/手动节拍） | 目标项目 `docs/team/*`（由 `agent-team` 生成） | 不再由 skill 承担；缺少就回到初始化阶段补 |
-| 新项目从零搭目录/索引/图示/团队契约 | [index-first-project-kickoff](../index-first-project-kickoff/SKILL.md) | 不要用 `agent-team` 代替项目层契约 |
-| 科研工作区（AOCI/XERJ/PreRun→审计→A/A→追认） | [research-team-bootstrap](../research-team-bootstrap/SKILL.md) | 不要用工程团队包代替科研门禁/角色 |
-| 群体智能 / 涌现层（六机制、指标、灰度） | [agent-team-emergence-spec](../agent-team-emergence-spec/SKILL.md) | 它是 `agent-team` 的 L1 增量层；基础团队规则回 `agent-team`，不是替代 |
+| 新项目从零搭目录/索引/图示/团队契约 | `agent-team` 附录 [project/](../agent-team/references/project/README.md)（原 `index-first-project-kickoff`） | 已并入 agent-team；不要重复定义项目层契约 |
+| 科研工作区（AOCI/XERJ/PreRun→审计→A/A→追认） | `agent-team` 附录 [research/](../agent-team/references/research/README.md)（原 `research-team-bootstrap`） | 已并入 agent-team；科研门禁/角色保留在附录 |
+| 群体智能 / 涌现层（六机制、指标、灰度） | `agent-team` 附录 [emergence/](../agent-team/references/emergence/README.md)（原 `agent-team-emergence-spec`） | 已并入 agent-team；基础团队规则回 `agent-team` |
 | 写给用户看的汇报（状态/过程/决定） | [plain-user-brief](../plain-user-brief/SKILL.md) | 不用于 agent-to-agent 消息 |
 | 代码风格 / 重构 / 兼容层 | [engineering-code-style](../engineering-code-style/SKILL.md) | 不要当项目 kickoff 或团队协议 |
 | 学习/自测（预测→对照→纠错） | [backprop-learning](../backprop-learning/SKILL.md) | 不是代读/代写/总结 |
@@ -21,14 +21,11 @@
 ## 2. 依赖（软引用，不是包依赖）
 
 ```text
-agent-team-emergence-spec
-  ├─ L0 → index-first-project-kickoff
-  ├─ 团队初始化 → agent-team
+agent-team（唯一入口）
+  ├─ 项目层 → references/project/（原 index-first-project-kickoff）
+  ├─ 科研 → references/research/（原 research-team-bootstrap）
+  ├─ 涌现 L1 → references/emergence/（原 agent-team-emergence-spec）
   └─ 手动节拍 → 目标项目 docs/team/cadence.md
-
-index-first-project-kickoff
-  ├─ 团队初始化 → agent-team
-  └─ fitness 指针 ↔ agent-team-emergence-spec/02
 
 backprop-learning
   └─ 知识库 → knowledge/heuristics/（库外；不存在则跳过）
@@ -43,11 +40,11 @@ DSH 加载层面各目录独立；上面只是“内容上按名字引用”，�
 
 | 重叠区 | 唯一事实源 | 其它位置怎么处理 |
 |---|---|---|
-| 用户可读汇报/沟通 | [plain-user-brief](../plain-user-brief/SKILL.md) | [research 05](../research-team-bootstrap/references/05_communication_and_logs.md) 是科研 kit 内兼容副本，冲突时以 `plain-user-brief` 为准 |
+| 用户可读汇报/沟通 | [plain-user-brief](../plain-user-brief/SKILL.md) | [research 05](../agent-team/references/research/05_communication_and_logs.md) 是科研附录内兼容副本，冲突时以 `plain-user-brief` 为准 |
 | 工程团队：初始化 + 文档生成 | [agent-team](../agent-team/SKILL.md) | 多阶段、多 agent；日常运行规则生成到目标项目 `docs/team/*`；不再作为运行时手册 |
-| 科研团队 | [research-team-bootstrap](../research-team-bootstrap/SKILL.md) | 与 `agent-team` **并列**，不互相合并；科研包保留 AOCI/XERJ/门禁 |
-| 项目 kickoff | [index-first-project-kickoff](../index-first-project-kickoff/SKILL.md) | `agent-team` 只负责团队初始化；项目目录/验收阶梯不重复定义 |
-| 涌现层 | [agent-team-emergence-spec](../agent-team-emergence-spec/SKILL.md) | L1 增量层：只写六机制/指标/灰度；基础团队规则回 `agent-team`，不重写 |
+| 科研工作区 | `agent-team` 附录 [research/](../agent-team/references/research/README.md) | 已并入，不再单列 skill；科研门禁保留 |
+| 项目 kickoff | `agent-team` 附录 [project/](../agent-team/references/project/README.md) | 已并入；团队初始化仍由 `agent-team` 主流程负责 |
+| 涌现层 | `agent-team` 附录 [emergence/](../agent-team/references/emergence/README.md) | 已并入；L1 增量，基础规则不重写 |
 
 ## 4. 合并记录
 
@@ -56,7 +53,10 @@ DSH 加载层面各目录独立；上面只是“内容上按名字引用”，�
 | 2026-12-09 | `agent-team-protocol-fallback` 合并进治理 skill | `cadence.md.template`（[模板](../agent-team/templates/docs/team/cadence.md.template)）；原目录归档 `docs/archive/skills/` |
 | 2026-12-09 | `agent-team-bootstrap` + `agent-team-governance` 合并 | [agent-team](../agent-team/SKILL.md)：阶段 A 建队 + 阶段 B 运行；原目录归档 `docs/archive/skills/` |
 | 2026-12-10 | `agent-team` 重构为初始化战役 skill | 运行时手册改为目标项目 `docs/team/*` 模板；旧版备份 `docs/archive/skills/agent-team-pre-init/` |
-| 2026-12-09 | `chorus-meta-spec` 改名 | `agent-team-emergence-spec`（项目代号限定过窄） |
+| 2026-12-12 | `research-team-bootstrap` 并入 | `agent-team/references/research/` + `templates/research/` + `scripts/research/`；归档 `docs/archive/skills/research-team-bootstrap/` |
+| 2026-12-12 | `agent-team-emergence-spec` 并入 | `agent-team/references/emergence/` + `templates/emergence/`；归档 `docs/archive/skills/agent-team-emergence-spec/` |
+| 2026-12-12 | `index-first-project-kickoff` 并入 | `agent-team/references/project/`；归档 `docs/archive/skills/index-first-project-kickoff/` |
+| 2026-12-09 | `chorus-meta-spec` 改名 | `agent-team-emergence-spec`（后并入 `agent-team` 附录） |
 
 ## 5. 新增 / 合并检查
 

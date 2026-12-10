@@ -13,7 +13,7 @@
 | `PROMPT_TO_LEADER.md` | 可直接粘贴给新 Lead 的启动提示词 |
 | `references/08_tooling_setup.md` | AOCI/XERJ/MCP 盘点与配置 |
 | `MANIFEST.md` | 本清单 |
-| [references/00_kit_design.md](references/00_kit_design.md) | 包设计/分工记录（内部参考） |
+| [references/00_kit_design.md](00_kit_design.md) | 包设计/分工记录（内部参考） |
 | `bootstrap/scaffold.ps1` | 只建目录骨架（幂等、支持 -WhatIf） |
 | `templates/aoci_contract.md` | AGENTS 的 AOCI 区块模板 |
 | `references/01_audit_and_gates.md` | 审计/门禁/追认/写域 + 审计员提示词 |
@@ -23,7 +23,7 @@
 | `references/05_communication_and_logs.md` | 用户沟通/日志/总结 + 日志提示词 |
 | `references/06_budget_and_benchmarks.md` | FSE/预算/墙钟/A/A + 效率提示词 |
 | `references/07_folder_scaffold.md` | 目录职责/副产物 + 文件组织提示词 |
-| [references/RUNBOOK.md](references/RUNBOOK.md) | 新工作区 0→1 启动清单 |
+| [references/RUNBOOK.md](RUNBOOK.md) | 新工作区 0→1 启动清单 |
 | `templates/AGENTS.md.template` | 根 AGENTS 模板 |
 | `templates/README.md.template` | 根 README 模板 |
 | `templates/docs_README.md.template` | docs 总索引模板 |

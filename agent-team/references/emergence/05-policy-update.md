@@ -13,7 +13,7 @@
 ## 2. 输入
 
 - 策略表（policy table）：`slot_id | 任务类 | 选项集 | 当前值 | 依据实验 id`；
-- 实验日志（[../templates/experiment-log.md](../templates/experiment-log.md)）：假设、预注册指标、窗口、结果、决策；
+- 实验日志（[../templates/experiment-log.md](../../templates/emergence/experiment-log.md)）：假设、预注册指标、窗口、结果、决策；
 - 指标切片：按策略槽分组的 G01/G02/G08 + 基线；
 - 记忆卡与注入配置（记忆选择策略的载体）。
 
@@ -96,7 +96,7 @@
 ## 6. 最小 DSH 实现
 
 1. 策略表放项目指标文件（`metrics.yaml` 的 `policy:` 段）或 AGENTS 追加段附录；
-2. 实验日志用 [../templates/experiment-log.md](../templates/experiment-log.md) 的块格式，预注册字段必填；
+2. 实验日志用 [../templates/experiment-log.md](../../templates/emergence/experiment-log.md) 的块格式，预注册字段必填；
 3. 变更 = 改 YAML + git commit，commit message 带 `experiment: EXP-xxx`；
 4. 判定由指标官按 §3.3 手算（Wilson/符号检验可手算或用简单脚本）；
 5. 不做在线学习、不做自动调参；"auto" 只是"维护者按规则改表"的授权级别。
