@@ -15,6 +15,7 @@
 | 写给用户看的汇报（状态/过程/决定） | [plain-user-brief](../plain-user-brief/SKILL.md) | 不用于 agent-to-agent 消息 |
 | 代码风格 / 重构 / 兼容层 | [engineering-code-style](../engineering-code-style/SKILL.md) | 不要当项目 kickoff 或团队协议 |
 | 学习/自测（预测→对照→纠错） | [backprop-learning](../backprop-learning/SKILL.md) | 不是代读/代写/总结 |
+| 讲课/知识点精讲 + 可检索知识库（HTML 讲义） | [kb-lecture](../kb-lecture/SKILL.md) | 不用于一次性问答、代读、摘要；规则见 IDENTITY/MAINTAIN |
 | 前端平台最佳实践 | [modern-web-guidance](../modern-web-guidance/SKILL.md) | 不用于后端/基础设施/纯工具链 |
 | 改 skill 库本身（新增/校验/退役；**元 skill**） | [skill-library-maintenance](../skill-library-maintenance/SKILL.md) | 不是项目运行期规范 |
 

@@ -1,0 +1,115 @@
+---
+name: kb-lecture
+skeleton: v4 (frozen)
+description: Use when 用户要求"讲课/讲解/推导/从头讲/别跳步/四段式/依据清单/符号表/编号步骤/知识库/记笔记/落盘/存讲义"，或需要把已讲内容沉淀成用户侧可检索知识库。用"课堂体"逐条精讲：首尾同句（标题即命题，段末逐字复述）、成立方式分四档（理论T/实验E/经验H/规范S）、零跳步、符号先落地、派生状态不入库；适用于公式密集型课程（数字通信、信号与系统、数学、算法）与论文结论、协议标准、算法表现这类非纯数学知识。
+license: 供本工作区内部使用
+---
+
+# 课堂体精讲与知识库
+
+> **载入顺序**：先读 [`IDENTITY.md`](IDENTITY.md)（什么时候做、怎么取舍、怎么说话），再读本文件（怎么做、做成什么样）；入库/改库时按 [`MAINTAIN.md`](MAINTAIN.md) 五步走。**人格管触发与取舍，规程管执行与验收。**
+
+## 定位
+
+一个讲解单元 = **一条命题**，不是一段叙述：必须能被单独摘出来、被别的条目按 id 引用、被当作一句话回忆。所以**开头和结尾是同一个句子**，中间是把它建立起来的过程；摘掉上下文读不懂的，是叙述，不是条目。
+
+**成立方式四档**（决定 ④ 写什么）：**T** 理论=演绎有证明→写证明；**E** 实验=有数据可复现→写证据表；**H** 经验=无量化共识→来源清单；**S** 规范=标准/实现规定→出处+版本。细则见 [`references/claims.md`](references/claims.md)、[`references/claim-types.md`](references/claim-types.md)。
+
+## 不变量（违反即返工）
+
+| # | 规则 | 失效条件 |
+|---|---|---|
+| 1 | **首尾同句**：`## 【id】命题` 与 `⑥ 回到命题` 逐字相同；中间不得再出现第二个结论段 | 无例外 |
+| 2 | **零跳步**：每个等号写中间形态；换元必写代入与雅可比；δ 抽样必写 $\tau=nT$ | 无例外 |
+| 3 | **符号先落地**：新符号在动式子**之前**给四件套——对象、定义域、量纲、是否随机 | 上文已定义时写"沿用 §3 符号表" |
+| 4 | **工具先列**：外部依据在证明前一次性列入 ②，正文只引编号 | 只用 1 条且不跨段时，可并入正文 |
+| 5 | **禁语**：易证 / 显然 / 直接得 / 即得 / 由对称性 / 略 / 知道就行 | 无例外 |
+| 6 | **数值带条件**：任何 dB、误码率、门限、区间必附前提 | 无例外 |
+| 7 | **派生状态不写**：已学/完备度/域归属/被引用次数一律不落 yaml | 无例外 |
+| 8 | **悬空可见**：依赖不在库时必须三处标注（② ⚠️、⑤ 复现、⑥ 说明） | 无例外 |
+| 9 | **强度不越级**：`assumes` / `measures` 依赖会封顶本条的强度 | 无例外 |
+| 10 | **一讲法一骨架**：写前先定 `mode`，定了就照那套写完，不借别套的节 | 无例外 |
+
+## 条目骨架：先定讲法
+
+**没有通用骨架，也没有「通用主干 + 一节变形」。** 骨架只收**已用真实条目跑过**的讲法，现为六套，1:1 绑定；各套节序、验收、专属禁语、**M1 六节定式与 ④ 三套模板**见 [`references/skeletons.md`](references/skeletons.md)。
+
+| mode | 讲法 | 读者缺什么 | 节数 |
+|---|---|---|---|
+| M1 | 演算 | 缺「它从哪来」 | 6（**锁死**） |
+| M2 | 溯源 | 缺「为什么不能是别的」 | 6 |
+| M3 | 划界 | 缺「这个算不算」 | 6 |
+| M4 | 流程 | 缺「怎么走一遍」 | 6 |
+| M5 | 实例 | 缺「它长什么样」 | 5 |
+| M6 | 取舍 | 缺「怎么选」 | 6 |
+
+**立项门槛（不变量 11）**：新讲法没有至少一条真实条目跑通，就不写进骨架表；纸面设计不算数。
+**M1 锁死**：节序、节名、每节必含项一字不改，要动须用户明确同意。
+**`mode` 必写**；省略时按 `kind` 兜底（`KIND_TO_MODE`），只为兼容存量。
+**禁语按讲法分**：M1 查"显然/易证/由对称性"；M2 查"按惯例/大多数实现"；M3 查"顾名思义"；M4 查"大同小异/详见"；M5 查"无需多言"；M6 查"更先进/主流选择"；实现见 `scripts/kbcheck.py` 的 `MODE_BANNED`。
+
+## 条目头部
+
+```yaml
+id: 7.2-L1
+statement: 偶校验的伴随式只反映错误位数的奇偶性，因此只能检出奇数位错。
+formal: S=w(e) mod 2，即 检出 ⟺ w(e) 为奇数
+mode: M1              # 讲法 M1–M6，决定用哪套骨架（见 skeletons.md）
+kind: 引理            # 定义/引理/定理/例/反例/陷阱/观察/规范
+strength: T           # T/E/H/S，省略按 T
+mastery: 2            # 1–4
+depends_on:           # 纯字符串默认按 proves
+  - 7.1-L3
+  - {id: 7.4-T1, kind: assumes}
+applies_when: 只需检测错误；冗余预算 1 位；不要求定位；单条校验方程
+fails_when: 需检偶数位错；需纠错或定位；突发错（相邻位成对翻转）
+```
+
+选填：`mode:`（新条目必写）、`contrast:`、`source:`、`verified:`、`status:`。`fails_when` 优先写**人会犯的错**（写"以为时不变就是稳定"，不写抽象失效条件；抽象失效放 ⑤）。
+
+**边类型只有三种**：`proves`（演绎，保强度）、`assumes`（假设，封顶）、`measures`（证据，封顶）。
+
+**命名**：条目 id 形如 `7.2-L1`，全库唯一；文件/目录命名与生命周期细则见 [`references/format.md`](references/format.md)、[`references/kb.md`](references/kb.md)、[`references/lifecycle.md`](references/lifecycle.md)。
+
+| 对象 | 规则 |
+|---|---|
+| 类型码 | D 定义 / L 引理 / T 定理 / E 例 / X 反例 / P 陷阱 / O 观察 / N 规范 |
+
+## 检索协议
+
+1. 查目标 id **在不在库**——不在即悬空，只能标【待补·X】；2. 查 `mastery`——=1 时先重述一句；3. 查 `applies_when` 是否匹配、`fails_when` 是否命中——命中则**不能用**；4. 按 id 引用，不重述 ④。**跨课程引用走同一条机制**：id 全局唯一即可，不区分学科。掌握程度表见 [`references/kb.md`](references/kb.md)。
+
+## 讲法细则
+
+- **先直觉后代数**：给可复述的图像（"门牌号唯一""球不相交""旧连接白建"），再用式子落地。
+- **每步有出处**：`（依据 A3）`；两条并用 `（A3 + A5）`。
+- **数字验算**：抽象结论后必给可手算的例子。
+- **对比即表格**：两种方案/两类失败并排表，每行给机制不给结论。
+- **术语中英并给**：误纠（miscorrection）。
+- **主动修错**：显式说明"此处改正，结论是否变"，不许悄悄改。
+
+## 落盘与交付
+
+**未经用户明确同意不得落盘**；"记笔记/记进去/存讲义"即为同意。落盘目录结构、KaTeX 分隔符/heredoc 坑、交付前四指标检查见 [`references/format.md`](references/format.md) 与 [`scripts/README.md`](scripts/README.md)。
+
+交付节奏：① 口头讲一条（一条 = 一个命题），不倾泻整节；② 用户说"记"→ 写新 section → build → chk → kbcheck → 交付；③ 用户说"继续"→ 下一条，承接写 `depends_on` 不写在行文里；④ 用户指某句"不懂"→ 先定位哪个符号没落地，补具象定义 + 逐位重推。
+
+## 文件路由
+
+| 文件 | 装什么 |
+|---|---|
+| [`IDENTITY.md`](IDENTITY.md) | 我是谁、默认动作、每轮三问、说话方式、契约。先读这个 |
+| [`MAINTAIN.md`](MAINTAIN.md) | 维护作业规程：加/改/废五步、五种状况、体检节奏、交付前自问七条 |
+| [`CHEATSHEET.md`](CHEATSHEET.md) | 一屏速查；上下文吃紧时只读这页 |
+| [`references/kb.md`](references/kb.md) | 条目 schema、边类型、检索协议、派生原则、掌握程度、Lean 对照 |
+| [`references/skeletons.md`](references/skeletons.md) | 六套骨架 1:1、M1 六节定式与 ④ 三套模板、专属禁语 |
+| [`references/format.md`](references/format.md) | 自查清单、禁语、四段式、命名细则、落盘结构、返工触发 |
+| [`references/claims.md`](references/claims.md) | 四档强度、强度继承、不可互通、fails_when 三态 |
+| [`references/claim-types.md`](references/claim-types.md) | 八类知识、判据、每类 ④ 模板、学科构成 |
+| [`references/lifecycle.md`](references/lifecycle.md) | status 生命周期、拆/合/废/改名、contradicts |
+| [`references/evidence.md`](references/evidence.md) | 哪些设计有文献支持、哪些自造、已知争议、引用纪律 |
+| [`references/examples.md`](references/examples.md) | 两个验收范例 |
+| [`scripts/README.md`](scripts/README.md) | 三道闸门、常见坑、回归基线 |
+| [`scripts/kbcheck.py`](scripts/kbcheck.py) | 依赖悬空、成环、id 重复、强度越级、schema、首尾一致 |
+| [`scripts/build.py`](scripts/build.py) | `*_parts/*.html` → 讲义 HTML |
+| [`scripts/chk.py`](scripts/chk.py) | 渲染四指标（Chromium 用 `CHROMIUM_BIN` 指定） |
