@@ -2,6 +2,7 @@
   "campaign_version": 1,
   "project": "{{PROJECT_PATH}}",
   "updated_at": "{{ISO_TIME}}",
+  "signoff": {"status": "pending", "by": "", "at": ""},
   "stages": [
     {"id": 0, "name": "assess-plan", "owner": "leader", "status": "pending", "artifacts": [], "gate": {"passed": false}},
     {"id": 1, "name": "project-docs", "owner": "project-initializer", "status": "pending", "artifacts": [], "gate": {"passed": false}},

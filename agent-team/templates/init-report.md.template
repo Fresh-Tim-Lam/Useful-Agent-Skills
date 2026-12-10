@@ -9,9 +9,17 @@
 | 3 索引与工具 | {{S3_STATUS}} | {{S3_ARTIFACTS}} | {{S3_GATE}} |
 | 4 验收与交接 | {{S4_STATUS}} | {{S4_ARTIFACTS}} | {{S4_GATE}} |
 
+## 签收
+| 状态 | 签收人 | 时间 |
+|---|---|---|
+| {{SIGNOFF_STATUS}} | {{SIGNOFF_BY}} | {{SIGNOFF_AT}} |
+
+> `delegated` 仅用于用户明确授权的测试/无人值守场景，必须在本行披露授权来源；无人类时保持 `pending`，阶段 4 置 `blocked`，不得伪造。
+
 ## 缺口与下一步
 {{GAPS_AND_NEXT}}
 
 ## 判据
 - 每阶段有结论；缺口显式；0 占位符。
 - 引用占位符/坏样例时用文字描述（如「双花括号占位符」「TODO 字样」），不写字面样例，避免 check-placeholders 自指误报。
+- `check-docs.py --with-report` 必须 PASS；签收状态与 `agents/init-state.json` 的 `signoff` 一致。

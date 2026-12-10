@@ -2,7 +2,8 @@
 // 用法：node agents/maintain.mjs
 // 返回：errors=0 通过；无检查项返回 2（防假绿）。
 // 坏样例：复制 org.json 使两个角色同 id → "角色 id 重复"，errors≥1；
-// 坏样例：删掉 ROLE.md 的某一节 → "缺: ## 职责边界"，errors≥1。
+// 坏样例：删掉 ROLE.md 的某一节 → "缺: ## 职责边界"，errors≥1；
+// 坏样例：lead 写 agents/**、team 写 agents/roles/** → 前缀重叠，errors≥1。
 
 import { readFileSync, existsSync } from "node:fs";
 
@@ -22,6 +23,20 @@ function rolesOf() {
     errors.push(`org-json: 无法解析 agents/org.json (${e.message})`);
     return [];
   }
+}
+
+// 写域归一：去通配符与尾部斜杠，用于前缀重叠判断
+function scopeBase(scope) {
+  return String(scope).replace(/\*+$/, "").replace(/\/+$/, "");
+}
+
+// 前缀/glob 重叠：相等，或一方是另一方的祖先目录（边界按 / 判断）
+function overlaps(a, b) {
+  const x = scopeBase(a);
+  const y = scopeBase(b);
+  if (!x || !y) return false;
+  if (x === y) return true;
+  return x.startsWith(y + "/") || y.startsWith(x + "/");
 }
 
 // 检查 1：org.json 可解析、角色 id 唯一
@@ -45,16 +60,17 @@ for (const m of members) {
   if (missing.length) errors.push(`role-sections: ${m.id} 缺 ${missing.join(", ")}`);
 }
 
-// 检查 3：写域互斥（同一路径不归两个角色）
+// 检查 3：写域互斥（精确重复 + 前缀/glob 重叠）
 CHECKS.push("write-scope");
-const owner = new Map();
+const scopes = [];
 for (const m of members) {
   for (const scope of m.write_scope || []) {
-    if (owner.has(scope) && owner.get(scope) !== m.id) {
-      errors.push(`write-scope: ${scope} 同时属于 ${owner.get(scope)} 与 ${m.id}`);
-    } else {
-      owner.set(scope, m.id);
+    for (const [otherScope, otherId] of scopes) {
+      if (otherId !== m.id && overlaps(scope, otherScope)) {
+        errors.push(`write-scope: ${scope}（${m.id}）与 ${otherScope}（${otherId}）重叠`);
+      }
     }
+    scopes.push([scope, m.id]);
   }
 }
 

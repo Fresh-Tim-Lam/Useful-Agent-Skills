@@ -8,3 +8,4 @@
 
 ## 判据
 - 全部文档 100% 登记；断链 0。
+- 不要链接尚不存在的 `agents/init-report.md`：报告写完后由报告回链 docs，避免阶段 4 前 check-docs 断链。
