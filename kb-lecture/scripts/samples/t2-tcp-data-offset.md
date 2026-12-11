@@ -16,6 +16,13 @@ source: RFC 9293 §3.1
 
 > **这个知识点是什么：** TCP Data Offset 是 TCP 首部 4 bit 字段，用 32-bit 字表示首部长度，让接收方知道数据从哪里开始。
 
+> **知识依赖（读之前先核对）：**
+> - **KB 内：** 无
+> - **KB 外：** TCP 首部与 RFC 9293 §3.1（一句）；32-bit 字/字节换算
+> - **本条前提：** 固定首部从 20 B 起；options+padding 长度=offset×4−20（不默认成立）
+>
+> 以上前提不默认成立，使用前逐条核对；缺哪条，结论在哪失效（指向 ⑤/④）。
+
 ## ① 定义原文或字段布局
 
 RFC 9293 §3.1：“Data Offset (DOffset): 4 bits. The number of 32-bit words in the TCP Header. This indicates where the data begins. The TCP header (even one including options) is an integer multiple of 32 bits long.”

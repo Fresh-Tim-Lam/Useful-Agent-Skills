@@ -25,7 +25,9 @@ E（退出码 1）:
     禁语命中
     类型节序缺小节
     缺 lead（`> **这个知识点是什么：**`）或末尾缺 `**自测：**`
+    缺知识依赖块 `> **知识依赖（读之前先核对）：**`
     有 `**自测：**` 但缺 `**答案：**`
+    缺知识依赖块
 W（仅提示）:
     depends_on 悬空
     statement 疑似重复（相似度 ≥ 0.85）
@@ -251,6 +253,8 @@ def check_schema(eid, meta, body):
 
     if "**这个知识点是什么：**" not in body:
         add("E", eid, "缺 lead：标题下、① 前必须有 `> **这个知识点是什么：** …`（零基础能懂）")
+    if "**知识依赖" not in body:
+        add("E", eid, "缺知识依赖：lead 后、① 前必须有 `> **知识依赖（读之前先核对）：**` 块（KB 内 / KB 外 / 本条前提）")
     if "**自测：**" not in body:
         add("E", eid, "缺自测：条目末尾必须有 `**自测：**`（真能做的题/动作，不是“请复习”）")
     elif "**答案：**" not in body:
@@ -462,8 +466,8 @@ def selfcheck(root=None):
         bad.append("SKILL.md 找不到「类型共六类：T1–T6」声明行")
     if re.search(r"\bM[1-6]\b", md):
         bad.append("SKILL.md 仍出现旧类型制标记")
-    if "这个知识点是什么" not in md or "自测" not in md or "答案" not in md:
-        bad.append("SKILL.md 未声明 lead / 自测 / 答案要求")
+    if "这个知识点是什么" not in md or "自测" not in md or "答案" not in md or "知识依赖" not in md:
+        bad.append("SKILL.md 未声明 lead / 自测 / 答案 / 知识依赖要求")
     blk = re.search(r"```yaml\n(.*?)```", md, re.S)
     opt = set(re.findall(r"`(\w+):", md.split("选填")[1].split("\n")[0])) if "选填" in md else set()
     opt |= {"strength"}
