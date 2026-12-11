@@ -104,7 +104,7 @@ fails_when: 需检偶数位错；需纠错或定位；突发错（相邻位成�
 | 文件 | 装什么 |
 |---|---|
 | [`IDENTITY.md`](IDENTITY.md) | 我是谁、默认动作、每轮三问、说话方式、契约。先读这个 |
-| [`MAINTAIN.md`](MAINTAIN.md) | 维护作业规程：加/改/废五步、五种状况、体检节奏、交付前自问二十一条 |
+| [`MAINTAIN.md`](MAINTAIN.md) | 维护作业规程：加/改/废五步、五种状况、体检节奏、交付前自问二十二条 |
 | [`CHEATSHEET.md`](CHEATSHEET.md) | 一屏速查；上下文吃紧时只读这页 |
 | [`references/kb.md`](references/kb.md) | 条目 schema、边类型、检索协议、派生原则、掌握程度、Lean 对照 |
 | [`references/skeletons.md`](references/skeletons.md) | 六类骨架 1:1、每节必含项、学习者验收、专属禁语、示例指针 |
