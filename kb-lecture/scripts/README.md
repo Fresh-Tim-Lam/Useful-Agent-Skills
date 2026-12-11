@@ -32,7 +32,7 @@ python3 build.py  →  chk.py  →  kbcheck.py [--stale]
 | `tblOv` | 表格溢出数 | 删列、缩短表头、`white-space:normal` |
 | `NAV MISSING` | section 无 nav 项 | 补 `00_head.html` |
 
-### 2. kbcheck.py：引用完整性
+### 2. kbcheck.py：引用完整性与类型骨架
 
 ```
 python3 kbcheck.py <目录>              # 人读
@@ -46,7 +46,9 @@ python3 kbcheck.py <目录> --stale      # 追加体检
 
 | 项 | 判据 |
 |---|---|
-| schema | 八必填字段 |
+| schema | 九必填字段（含 `knowledge_type`） |
+| knowledge_type | T1–T6；缺失或非法即 E；旧 `mode` / `frame` 出现即 E（已迁移，无兼容层） |
+| 类型节序 | 每类必须出现 `TYPE_SECS` 里的全部小节（T1 6 / T2 6 / T3 8 / T4 7 / T5 6 / T6 6） |
 | kind | 定义/引理/定理/例/反例/陷阱/观察/规范 |
 | mastery | 1–4 整数 |
 | strength | T/E/H/S；省略时按 kind 推断（观察→E、规范→S、陷阱→H） |
@@ -58,10 +60,10 @@ python3 kbcheck.py <目录> --stale      # 追加体检
 | 边类型 | proves / assumes / measures |
 | **引用已废弃** | 依赖指向 `deprecated` / `superseded_by` 的条目 |
 | **生命周期目标** | `alias_of` / `superseded_by` / `contradicts` 指向的 id 必须存在 |
-| E 无证据 | `strength: E` 但正文缺"数据集"或"指标" |
+| E 无证据 | `strength: E` 但正文缺证据列/数值（T5 另按“样本量 + 95% CI”判） |
 | S 无出处 | `strength: S` 但无 `source` 且正文无版本/RFC |
 | 依据声明 | 正文「依据 A7」的 A7 必须在 ② |
-| 禁语 | 易证/显然/直接得/即得/由对称性/可以证明/知道就行/略 |
+| 禁语 | 全局：易证/显然/直接得/即得/由对称性/可以证明/知道就行/略；另加类型专属（`TYPE_BANNED`） |
 
 **W（只提示）**
 
@@ -69,7 +71,7 @@ python3 kbcheck.py <目录> --stale      # 追加体检
 |---|---|
 | 悬空依赖 | 依赖不在库——允许，但正文须有 ⚠️ |
 | **statement 疑似重复** | 相似度 ≥ 0.85 |
-| 六节不全 / id 不规范 | — |
+| id 不规范 | — |
 
 **--stale 体检**（每加 10 条跑一次）
 
@@ -85,7 +87,7 @@ python3 kbcheck.py <目录> --stale      # 追加体检
 | 闸门 | 管什么 | 不管什么 |
 |---|---|---|
 | chk.py | 能不能看（渲染） | 内容对不对 |
-| kbcheck.py | 引用是否自洽 | 内容对不对 |
+| kbcheck.py | 引用是否自洽 + 类型骨架 | 内容对不对 |
 | 人工 5 项 | 动机/直觉/验算/依据/边界 | — |
 
 **没有任何脚本能验"讲得对不对"。** 见 `references/format.md`。
@@ -104,19 +106,18 @@ python3 kbcheck.py <目录> --stale      # 追加体检
 
 ## 回归基线
 
-`scripts/samples/` 下三条，各属一族，用来验分流：
+`scripts/samples/` 下三条，各属一个 T 类型，用来验分流与类型骨架：
 
-| 文件 | kind | 族 |
+| 文件 | knowledge_type | 演示 |
 |---|---|---|
-| `7.2-L1.md` | 引理 | 演绎（六节） |
-| `net.3.1-N1.md` | 规范 | 契约（五节，无符号表） |
-| `sig.1.1-D1.md` | 定义 | 判据（五节，边界例三件） |
+| `t1-parity.md` | T1 命题/推导 | 六节齐全；悬空依赖在 ②/⑤/⑥ 三处可见 |
+| `t2-tcp-data-offset.md` | T2 定义/规范 | 规范原文 + 字段布局 + 边界例 |
+| `t4-handshake.md` | T4 协议/机制 | 消息/状态表 + 正常时序 + 失败重传 |
 
 ```
 python3 kbcheck.py scripts/samples
-→ 期望：3 条条目 / 0 错误 / 3 提示
-  - 7.2-L1：悬空依赖 7.1-L3 / 7.1-L5 / 7.4-T1（借用，正常）
-  - net.3.1-N1、sig.1.1-D1：M2/M3 样本是旧五节体，缺 ⑥ 节位（仅提示）
+→ 实测：3 条条目 / 0 错误 / 1 提示
+  - t1-parity：悬空依赖 7.1-L3 / 7.1-L5 / 7.4-T1（借用，正常）
 ```
 
 **改动 kbcheck.py 后必须跑它**：出现任何 E 说明新检查误伤了合规条目。

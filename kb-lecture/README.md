@@ -4,7 +4,7 @@
 
 ## 定位
 
-把一条知识讲成**一条可检索命题**：yaml 头 + 六节正文，按六套骨架之一讲，落盘后用 `kbcheck` 验引用完整性。
+把一条知识讲成**一条可检索命题**：yaml 头 + 按 T1–T6 类型节序的正文，落盘后用 `kbcheck` 验引用完整性与类型骨架。
 
 ## 何时用
 
@@ -34,13 +34,13 @@
 | [`MAINTAIN.md`](MAINTAIN.md) | 维护规程：加/改/废五步、五种状况、体检节奏、交付前七条 |
 | [`CHEATSHEET.md`](CHEATSHEET.md) | 一屏速查 |
 | [`references/kb.md`](references/kb.md) | 条目 schema、边类型、检索协议、派生原则、Lean 对照 |
-| [`references/skeletons.md`](references/skeletons.md) | 六套骨架（M1 锁死）与立项门槛 |
+| [`references/skeletons.md`](references/skeletons.md) | 六类骨架（T1–T6）与立项门槛 |
 | [`references/format.md`](references/format.md) | 自查清单、禁语、四段式、返工触发 |
 | [`references/claims.md`](references/claims.md) | 四档强度、强度继承、不可互通、fails_when 三态 |
 | [`references/claim-types.md`](references/claim-types.md) | 八类知识、每类 ④ 模板 |
 | [`references/lifecycle.md`](references/lifecycle.md) | status 生命周期、拆/合/废/改名 |
 | [`references/evidence.md`](references/evidence.md) | 哪些设计有文献支持、哪些自造、引用纪律 |
-| [`references/examples.md`](references/examples.md) | 两个验收范例 |
+| [`references/examples.md`](references/examples.md) | 八个验收范例索引（T1–T6） |
 | [`scripts/README.md`](scripts/README.md) | 三道闸门、常见坑、回归基线 |
 | [`scripts/kbcheck.py`](scripts/kbcheck.py) | 条目校验器（schema / 依赖 / 成环 / 强度 / 首尾 / 禁语） |
 | [`scripts/build.py`](scripts/build.py) | `*_parts/*.html` → 讲义 HTML |
@@ -48,5 +48,5 @@
 
 ## 版本与边界
 
-- 基线 v6.1；本 staging 的安全完善（README、文档漂移、Windows 编码、chk 可配置）记录在目录外 `../CHANGELOG-staging.md`，不改变规则语义。
+- 基线 v6.2（T1–T6 类型制）；旧类型制已一次性迁移，**不保留兼容层**（映射见 `docs/research/kb-lecture/05-type-migration-report.md`）。
 - 事实源：`SKILL.md`、`references/`、`scripts/` 与 `scripts/samples/`。不要在本 README 增删规则。

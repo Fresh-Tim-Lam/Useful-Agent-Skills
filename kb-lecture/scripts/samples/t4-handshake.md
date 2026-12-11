@@ -1,0 +1,55 @@
+---
+id: net.3.2-L1
+statement: TCP 用三次握手建立连接：SYN、SYN-ACK、ACK 依次交换并确认双方初始序号，双方进入 ESTABLISHED。
+formal: SYN(seq=x) → SYN-ACK(seq=y,ack=x+1) → ACK(seq=x+1,ack=y+1)
+knowledge_type: T4
+kind: 规范
+strength: S
+mastery: 2
+depends_on: []
+applies_when: 理解 TCP 建立连接与失败恢复
+fails_when: SYN-ACK 的 ack 写成 x；把最终 ACK 当可有可无
+source: RFC 9293 §3.5（连接管理/状态机）
+---
+
+## 【net.3.2-L1】TCP 用三次握手建立连接：SYN、SYN-ACK、ACK 依次交换并确认双方初始序号，双方进入 ESTABLISHED。
+
+## ① 场景与角色
+
+客户端主动打开（CLOSED→SYN-SENT）；服务器被动打开（LISTEN→SYN-RECEIVED）。目标：交换并确认双方 ISN、协商选项，双方进入 ESTABLISHED。
+
+## ② 消息与状态
+
+| 消息 | 字段 | 状态变化 |
+|---|---|---|
+| SYN | SYN=1, seq=x | 客户端 → SYN-SENT |
+| SYN-ACK | SYN=1, ACK=1, seq=y, ack=x+1 | 服务器 → SYN-RECEIVED；客户端 → ESTABLISHED |
+| ACK | ACK=1, seq=x+1, ack=y+1 | 服务器 → ESTABLISHED |
+
+## ③ 正常时序
+
+以 x=1000、y=3000 为例：客户端发 SYN(seq=1000)；服务器回 SYN-ACK(seq=3000, ack=1001)；客户端回 ACK(seq=1001, ack=3001)；双方 ESTABLISHED。
+
+## ④ 异常与失败
+
+| 异常 | 谁触发重传 / 如何恢复 |
+|---|---|
+| SYN 丢失 | 客户端 RTO 超时 → 重传 SYN（指数退避） |
+| SYN-ACK 丢失 | 客户端 RTO 超时重传 SYN；服务器 SYN-RECEIVED 定时器超时 → 重传 SYN-ACK |
+| 最终 ACK 丢失 | 服务器 SYN-RECEIVED 定时器超时 → 重传 SYN-ACK；客户端收到重复 SYN-ACK 后再 ACK |
+
+## ⑤ 规范依据
+
+RFC 9293 §3.5（连接管理/状态机）。SYN 占 1 个序号；ack 表示下一个期望字节序号；SYN-RECEIVED 的重传由重传定时器超时或收到重复 SYN 触发。
+
+## ⑥ 设计理由与替代
+
+两次不够：客户端无法确认服务器能发，也无法让服务器确认自己收到了对方 ISN；两次更易被旧重复 SYN 糊弄。四次多余：服务器 SYN 与对客户端 SYN 的 ACK 可合并为 SYN-ACK。
+
+## ⑦ 回到命题
+
+> **【net.3.2-L1】TCP 用三次握手建立连接：SYN、SYN-ACK、ACK 依次交换并确认双方初始序号，双方进入 ESTABLISHED。**
+
+- 成立条件：正常 TCP 连接建立、双方可达
+- 最易误用：SYN-ACK 的 ack 写成 x（忘 SYN 占序号）
+- 一句话记住：SYN-ACK 是“我的 SYN + 对你的 ACK”二合一

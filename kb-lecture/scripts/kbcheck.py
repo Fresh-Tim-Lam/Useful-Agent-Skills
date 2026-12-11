@@ -1,31 +1,33 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-kbcheck.py — 课堂体知识库条目检查器
+kbcheck.py — 课堂体知识库条目检查器（T1–T6 类型制）
 
 只验"引用完整性 / 状态一致性 / schema 合法性"，不验内容对错。
 
 用法:
-    python3 kbcheck.py <目录> [--json] [--stale]
+    python3 kbcheck.py <目录> [--json] [--stale] [--selfcheck]
 
-文件头两种：.md 用 --- yaml --- 或 ```yaml 块；.html 用 <!--kb ... -->
+文件头：.md 用 --- yaml --- 或 ```yaml 块；.html 用 <!--kb ... -->。
 
 E（退出码 1）:
-    schema 缺字段 / kind 非法 / mastery 越界 / strength 非法
+    schema 缺字段（含 knowledge_type）/ kind 非法 / mastery 越界 / strength 非法
+    旧字段 mode / frame 出现（已迁移）
     id 重复 / statement 完全重复
     statement 与标题、⑥ 复现不一致
     依赖成环
     强度越级（assumes/measures 封顶）
     边类型非法
-    strength=E 却无证据表；strength=S 却无出处
+    strength=E 却无证据；strength=S 却无出处
     引用已废弃（deprecated / superseded）的条目
     alias_of / superseded_by / contradicts 指向不存在的 id
     正文「依据 X」未在 ② 声明
     禁语命中
+    类型节序缺小节
 W（仅提示）:
     depends_on 悬空
     statement 疑似重复（相似度 ≥ 0.85）
-    六节不全 / id 不规范
+    id 不规范
 --stale 额外列出: 久未验证、statement 超长、mastery 低却被反复引用
 
 退出码: 有 E 则 1，否则 0。
@@ -44,12 +46,7 @@ except ImportError:
 
 
 def _harden_console():
-    """避免 Windows 非 UTF-8 控制台/重定向（如 cp1252）把中文输出打成 UnicodeEncodeError。
-
-    标准输出被重定向时 Windows 的 sys.stdout.encoding 常是 cp1252，打印中文会抛异常，
-    校验结果本身反而丢失。能切 UTF-8 就切，切不动至少把编码错误降级为替换字符；
-    不改校验逻辑与退出码语义。
-    """
+    """避免 Windows 非 UTF-8 控制台/重定向（如 cp1252）把中文输出打成 UnicodeEncodeError。"""
     for stream in (sys.stdout, sys.stderr):
         try:
             enc = (getattr(stream, "encoding", "") or "").lower().replace("-", "").replace("_", "")
@@ -63,47 +60,46 @@ def _harden_console():
                 pass
 
 
-REQUIRED = ["id", "statement", "formal", "kind", "mastery",
+REQUIRED = ["id", "statement", "formal", "kind", "mastery", "knowledge_type",
             "depends_on", "applies_when", "fails_when"]
 KINDS = {"定义", "引理", "定理", "例", "反例", "陷阱", "观察", "规范"}
 STRENGTHS = {"T", "E", "H", "S"}
 RANK = {"T": 3, "S": 3, "E": 2, "H": 1}
 EDGE_KINDS = {"proves", "assumes", "measures"}
-SECTIONS = ["① 用途与触发", "② 前提", "③ 符号表", "④", "⑤ 边界与失效", "⑥ 回到命题"]
 
-# 四族骨架：不同知识形态不同讲法（见 references/skeletons.md）
-# 讲法（mode）与骨架 1:1。kind 只作 id 类型码与缺省兜底，不再决定讲法。
-KIND_TO_MODE = {"定义": "M3", "引理": "M1", "定理": "M1", "例": "M5",
-                "反例": "M5", "陷阱": "M6", "观察": "M6", "规范": "M2"}
-LEGACY_FRAME = {"演绎": "M1", "契约": "M2", "判据": "M3", "权衡": "M6",
-                "例证": "M5", "流程": "M4"}
-MODES = {"M1": "演算", "M2": "溯源", "M3": "划界", "M4": "流程",
-         "M5": "实例", "M6": "取舍"}
-MODE_SECS = {
-    "M2": ["①", "②", "③", "④", "⑤", "⑥"],
-    "M3": ["①", "②", "③", "④", "⑤", "⑥"],
-    "M4": ["①", "②", "③", "④", "⑤", "⑥"],
-    "M5": ["①", "②", "③", "④", "⑤"],
-    "M6": ["①", "②", "③", "④", "⑤", "⑥"],
+# 知识类型（唯一类型制；旧类型制 / mode / frame 已移除）
+TYPES = {
+    "T1": "命题/推导",
+    "T2": "定义/规范",
+    "T3": "算法",
+    "T4": "协议/机制",
+    "T5": "证据",
+    "T6": "取舍",
 }
-MODE_BANNED = {
-    "M2": ["按惯例", "大多数实现", "业界标准", "一般都这样", "约定俗成"],
-    "M3": ["顾名思义", "基本上算", "大致就是", "显然属于"],
-    "M4": ["大同小异", "详见", "不再赘述"],
-    "M5": ["无需多言"],
-    "M6": ["更先进", "主流选择", "性能更优", "更好的方案"],
+# 每类必须出现的节名（逐字；与 references/skeletons.md / 00-type-system.md 同步）
+TYPE_SECS = {
+    "T1": ["① 命题与用途", "② 前提与依赖", "③ 符号与约定",
+           "④ 成立依据", "⑤ 边界与推论", "⑥ 回到命题"],
+    "T2": ["① 定义原文或字段布局", "② 为什么需要这个定义", "③ 备选与对比",
+           "④ 边界例", "⑤ 使用规则与字段语义", "⑥ 回到定义"],
+    "T3": ["① 问题与输入输出", "② 前提与假设", "③ 核心想法/不变式",
+           "④ 步骤/伪代码", "⑤ 正确性", "⑥ 设计原理与替代",
+           "⑦ 复杂度与边界", "⑧ 回到命题"],
+    "T4": ["① 场景与角色", "② 消息与状态", "③ 正常时序", "④ 异常与失败",
+           "⑤ 规范依据", "⑥ 设计理由与替代", "⑦ 回到命题"],
+    "T5": ["① 命题与适用范围", "② 证据来源与采集", "③ 数据与统计量",
+           "④ 有效性与威胁", "⑤ 复现与复核", "⑥ 回到命题"],
+    "T6": ["① 决策问题与候选", "② 前提与场景", "③ 判据",
+           "④ 对比表", "⑤ 翻转点与分界", "⑥ 回到命题"],
 }
-# 非演绎族只查编号节位存在 + 族内关键词
-FRAMES = {"演绎", "契约", "判据", "权衡", "例证"}
-FAM_SECS = {"契约": ["①", "②", "③", "④", "会错在"],
-            "判据": ["①", "②", "③", "④"],
-            "权衡": ["①", "②", "③"],
-            "例证": ["①", "②", "③"]}
-FAM_BANNED = {
-    "契约": ["一般都这样", "按惯例", "大多数实现", "约定俗成", "业界标准"],
-    "判据": ["顾名思义", "显然属于", "基本上算", "大致就是"],
-    "权衡": ["更先进", "主流选择", "性能更优", "更好的方案"],
-    "例证": ["显然", "易证", "可以证明", "由对称性"],
+# 类型专属禁语；全局禁语对全部类型生效
+TYPE_BANNED = {
+    "T1": [],
+    "T2": ["顾名思义", "基本上算", "大致就是", "显然属于"],
+    "T3": ["大同小异", "详见", "不再赘述"],
+    "T4": ["大同小异", "详见", "不再赘述"],
+    "T5": ["无需多言"],
+    "T6": ["更先进", "主流选择", "性能更优", "更好的方案"],
 }
 BANNED = [
     (r"易证", "易证"), (r"显然", "显然"), (r"直接得", "直接得"), (r"即得", "即得"),
@@ -113,6 +109,7 @@ BANNED = [
 ID_RE = re.compile(r"^(?:[a-z]{2,4}\.)?(?:\d+(?:\.\d+)*[-.]?)?[DLTEXPON]\d+$")
 STALE_DAYS = 90
 MAX_STMT = 120
+LEGACY_FIELDS = ("mode", "frame", "LEGACY_FRAME")
 
 issues, entries = [], {}   # id -> meta（含 _deps/_body/_file/_strength/_status）
 
@@ -201,13 +198,27 @@ def sim(a, b):
     return len(A & B) / len(A | B) if (A | B) else 0.0
 
 
+def _body_signals(body):
+    return body
+
+
 def check_schema(eid, meta, body):
+    # 旧字段：一次性迁移，出现即报错（不保留兼容层）
+    for f in LEGACY_FIELDS:
+        if f in meta:
+            add("E", eid, f"旧字段 {f} 已迁移为 knowledge_type（T1–T6）；请删除 {f}")
     for k in REQUIRED:
         if k not in meta or meta[k] in (None, ""):
-            # 契约/判据族常无式子：formal 与 source 二者必居其一
+            # 纯规范/定义条目常无式子：formal 与 source 二者必居其一
             if k == "formal" and meta.get("source"):
                 continue
             add("E", eid, f"缺字段 {k}" + ("（也可用 source 顶替）" if k == "formal" else ""))
+
+    ttype = str(meta.get("knowledge_type") or "").strip()
+    if not ttype:
+        add("E", eid, "缺 field knowledge_type（应为 T1–T6；旧字段已迁移）")
+    elif ttype not in TYPES:
+        add("E", eid, f"knowledge_type 非法: {ttype}（应为 {'/'.join(TYPES)}）")
 
     kind = meta.get("kind")
     if kind not in KINDS:
@@ -252,54 +263,44 @@ def check_schema(eid, meta, body):
     elif norm and stmt and list(norm)[0] != stmt:
         add("E", eid, f"标题/⑥ 与 statement 不一致: 「{list(norm)[0][:30]}…」")
 
-    mode = str(meta.get("mode") or "").strip().upper()
-    frame = meta.get("frame")
-    if mode and mode not in MODES:
-        add("E", eid, f"mode 非法: {meta.get('mode')}（应为 M1–M6：{'/'.join(f'{k} {v}' for k, v in MODES.items())}）")
-        mode = ""
-    if not mode and frame:
-        mode = LEGACY_FRAME.get(frame, "")
-        if not mode:
-            add("E", eid, f"frame 非法: {frame}（旧字段，可用值 {sorted(LEGACY_FRAME)}；建议改写成 mode）")
-    if not mode:
-        mode = KIND_TO_MODE.get(meta.get("kind"), "M1")
-    mname = MODES.get(mode, mode)
-    if mode == "M1":
-        # M1 演算：锁死六节，一字不改
-        for s in SECTIONS:
+    if ttype in TYPES:
+        for s in TYPE_SECS[ttype]:
             if s not in body:
-                add("W", eid, f"[M1 演算·锁死] 缺小节 {s}")
-        for pat, name in BANNED:
-            if re.search(pat, body):
-                add("E", eid, f"[M1] 禁语命中「{name}」")
-    else:
-        for s in MODE_SECS.get(mode, []):
-            if s not in body:
-                add("W", eid, f"[{mode} {mname}] 缺小节位 {s}")
-        for w in MODE_BANNED.get(mode, []):
+                add("E", eid, f"[{ttype} {TYPES[ttype]}] 缺小节 {s}")
+        for w in TYPE_BANNED.get(ttype, []):
             if w in body:
-                add("E", eid, f"[{mode} {mname}] 禁语命中「{w}」——这是本讲法的糊弄话")
+                add("E", eid, f"[{ttype} {TYPES[ttype]}] 禁语命中「{w}」——这是本类型的糊弄话")
+    for pat, name in BANNED:
+        if re.search(pat, body):
+            add("E", eid, f"禁语命中「{name}」")
 
+    # 正文「依据 X」必须在 ② 声明（② 标题因类型而异，统一取 ② 到 ③ 之间）
     declared = set()
-    sec2 = re.search(r"② 前提(.*?)(?:③ 符号表|$)", body, re.S)
+    sec2 = re.search(r"### ②[^\n]*\n(.*?)(?:\n### ③|\n③ |$)", body, re.S)
     if sec2:
         declared.update(re.findall(r"^\|\s*([A-Za-z]\d+)\s*\|", sec2.group(1), re.M))
     for u in sorted(set(re.findall(r"依据\s*([A-Za-z]\d+)", body)) - declared):
         add("E", eid, f"正文「依据 {u}」未在 ② 前提声明")
 
-    sec4 = re.search(r"### ④(.*?)(?:### ⑤|$)", body, re.S)
-    s4 = sec4.group(1) if sec4 else ""
+    # 强度证据/出处：E 类正文须有可核对数据；S 类须有版本/编号出处
     if st == "E":
-        need = ["数据集", "基线", "指标", "幅度", "样本量", "复现条件"]
-        got = [k for k in need if k in s4]
-        if len(got) < 4:
-            add("E", eid, f"strength=E 但 ④ 证据表只命中 {len(got)}/6 列 {got}（至少 4 列）")
-        if not re.search(r"\d", s4):
-            add("E", eid, "strength=E 但 ④ 无任何数值——证据必须有数")
+        if ttype == "T5":
+            has_data = ("样本量" in body) and bool(re.search(r"CI|置信|置信区间", body)) \
+                       and bool(re.search(r"\d", body))
+            if not has_data:
+                add("E", eid, "strength=E（T5 证据型）但正文缺 样本量/置信区间/数值")
+        else:
+            need = ["数据集", "基线", "指标", "幅度", "样本量", "复现条件"]
+            got = [k for k in need if k in body]
+            if len(got) < 4:
+                add("E", eid, f"strength=E 但证据表只命中 {len(got)}/6 列 {got}（至少 4 列）")
+            if not re.search(r"\d", body):
+                add("E", eid, "strength=E 但正文无任何数值——证据必须有数")
     if st == "S":
         if not (meta.get("source") or re.search(r"版本|RFC|IETF|规范|文档", body)):
             add("E", eid, "strength=S 但无出处/版本（补 source 或 ④ 写 RFC/文档版本）")
-        elif not re.search(r"RFC\s*\d+|802\.\d+[a-z]*|\d+\.\d+版|v\d+\.\d+|GB/T\s*\d+|ISO\s*\d+", body + str(meta.get("source", ""))):
+        elif not re.search(r"RFC\s*\d+|802\.\d+[a-z]*|\d+\.\d+版|v\d+\.\d+|GB/T\s*\d+|ISO\s*\d+",
+                           body + str(meta.get("source", ""))):
             add("W", eid, "strength=S 但未见可核对的编号/版本号——「文档」二字不算出处")
     if st == "H":
         if "无量化证据" not in body and not meta.get("source"):
@@ -442,6 +443,16 @@ def selfcheck(root=None):
     m = re.search(r"边类型[^\n]*?`proves`[^\n]*?`assumes`[^\n]*?`measures`", md)
     if not m:
         bad.append("SKILL.md 找不到三种边类型声明")
+    m = re.search(r"类型共六类：([^\n]+)", md)
+    if m:
+        pairs = re.findall(r"(T\d)\s*([^、。\n]+)", m.group(1))
+        doc_types = {k: v.strip() for k, v in pairs}
+        if doc_types != TYPES:
+            bad.append(f"类型列表：文档 {doc_types} / 代码 {TYPES}")
+    else:
+        bad.append("SKILL.md 找不到「类型共六类：T1–T6」声明行")
+    if re.search(r"\bM[1-6]\b", md):
+        bad.append("SKILL.md 仍出现旧类型制标记")
     blk = re.search(r"```yaml\n(.*?)```", md, re.S)
     opt = set(re.findall(r"`(\w+):", md.split("选填")[1].split("\n")[0])) if "选填" in md else set()
     opt |= {"strength"}
