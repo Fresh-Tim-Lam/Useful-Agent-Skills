@@ -31,7 +31,7 @@ license: 供本工作区内部使用
 | 10 | **一类型一骨架**：写前先定 `knowledge_type`（T1–T6），定了就照那套写完，不借别套的节 | 无例外 |
 | 11 | **每条先 lead**：标题下、① 前必须有 `> **这个知识点是什么：** …`，一句零基础能读懂 | 无例外 |
 | 12 | **学习者六关**：交付前跑“入口/术语/具体对象/机制/数字闭环/自测”；每条末尾必须有 `**自测：**` 与 `**答案：**`（答案=步骤/核对标准） | 无例外 |
-| 13 | **依赖三分**：lead 之后、① 之前必须有 `> **知识依赖（读之前先核对）：**` 块，分 **KB 内 id**（悬空标待补）/ **KB 外前置**（一句定义 + 最小用法例 + 补课入口）/ **本条前提**（逐条，不默认成立）；② 不重复列依赖；“前置台阶”并入本块，不单独存在 | 无例外 |
+| 13 | **依赖表**：lead 之后、① 之前必须有 `> **知识依赖（读之前先核对）：**` 六列表（知识点/来源/一句话描述可默认成立/本处用途/假设场景/不成立会怎样）；库内悬空标待补；② 不重复列同一张表 | 无例外 |
 
 ## 条目骨架：先定类型
 
@@ -108,7 +108,7 @@ fails_when: 需检偶数位错；需纠错或定位；突发错（相邻位成�
 | [`CHEATSHEET.md`](CHEATSHEET.md) | 一屏速查；上下文吃紧时只读这页 |
 | [`references/kb.md`](references/kb.md) | 条目 schema、边类型、检索协议、派生原则、掌握程度、Lean 对照 |
 | [`references/skeletons.md`](references/skeletons.md) | 六类骨架 1:1、每节必含项、学习者验收、专属禁语、示例指针 |
-| [`references/learning-quality.md`](references/learning-quality.md) | 学习质量六道关、T1–T6 学习者验收、交付前怎么用 |
+| [`references/learning-quality.md`](references/learning-quality.md) | 学习质量七道关、T1–T6 学习者验收、交付前怎么用 |
 | [`references/format.md`](references/format.md) | 自查清单、禁语、四段式、命名细则、落盘结构、返工触发 |
 | [`references/claims.md`](references/claims.md) | 四档强度、强度继承、不可互通、fails_when 三态 |
 | [`references/claim-types.md`](references/claim-types.md) | 八类知识、判据、每类 ④ 模板、学科构成 |
