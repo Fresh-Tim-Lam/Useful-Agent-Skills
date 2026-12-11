@@ -15,6 +15,8 @@ source: 数字通信标准结论（示例；教材版次待核对）
 
 ## 【dc.7.1-T1】2PSK（对极、相干、最佳门限、AWGN、等概）的误比特率为 P_b = Q(√(2E_b/N_0))。
 
+> **这个知识点是什么：** 2PSK（对极、相干、最佳门限、AWGN、等概）的误比特率是 P_b = Q(√(2E_b/N_0))。
+
 ## ① 命题与用途
 
 **命题**：在 AWGN 信道、二进制等概、接收端理想同步且采用最佳门限时，2PSK 的误比特率为
@@ -32,7 +34,8 @@ source: 数字通信标准结论（示例；教材版次待核对）
 \[ \frac{E_b}{N_0}=\frac{S}{N}\cdot\frac{B}{R_b}. \]
 
 - 通带取 \(B=R_b\)：\(\frac{E_b}{N_0}=\frac{S}{N}\)（数值相同）；
-- 基带取 \(B=R_b/2\)：\(\frac{E_b}{N_0}=\frac12\frac{S}{N}\)，即差 \(10\log_{10}2\approx3\) dB（\(E_b/N_0\) 比 SNR 低 3 dB）；
+- 基带取 \(B=R_b/2\)：同一 \(E_b/N_0\) 下，基带 SNR 读数 \(=2E_b/N_0\)，比通带读数高 \(10\log_{10}2\approx3\) dB；反过来，若给定同一个 \(S/N\)，基带口径算出的 \(E_b/N_0\) 比通带口径低 3 dB；
+- **这 3 dB 是「同一 \(E_b/N_0\) 在两种 SNR 参考（带宽口径）下的读数差」，不是 \(E_b/N_0\) 本身变了**；
 - dB 形式：
 
 \[ \left(\frac{E_b}{N_0}\right)_{\mathrm{dB}}=\mathrm{SNR}_{\mathrm{dB}}+10\log_{10}\frac{B}{R_b}. \]
@@ -49,7 +52,7 @@ source: 数字通信标准结论（示例；教材版次待核对）
 | A2 | “两个发送波形互为相反数：\(s_1(t)=-s_0(t)\)。” | 假设（对极定义） | ④-1、④-7 |
 | A3 | “噪声 \(n(t)\) 是零均值加性白高斯噪声，自相关 \(\mathbb E[n(t)n(t+\tau)]=\frac{N_0}{2}\delta(\tau)\)。” | 假设（依赖 awgn-model，知识库：待补） | ④-3 |
 | A4 | “接收端理想同步；取样时刻只含当前符号，无码间串扰。” | 假设（本讲声明） | ④-2 |
-| A5 | “基函数 \(\varphi(t)\) 是单位能量实函数：\(\int_0^T\varphi^2(t)\,dt=1\)，且 \(s_i(t)=a_i\varphi(t)\)。” | 外部（信号空间常识，教材待核对） | ④-1、④-2 |
+| A5 | “基函数 \(\varphi(t)\) 是单位能量实函数：\(\int_0^{T_b}\varphi^2(t)\,dt=1\)，且 \(s_i(t)=a_i\varphi(t)\)。” | 外部（信号空间常识，教材待核对） | ④-1、④-2 |
 | A6 | “\(Q(x)=\int_x^\infty\frac{1}{\sqrt{2\pi}}e^{-u^2/2}\,du\)，且 \(Q(x)\) 单调递减。” | 外部（标准正态尾函数定义） | ④-6 |
 | A7 | “等概时最大似然判决为：选择使 \(f(r\mid s_i)\) 更大的 \(i\)。” | 外部（检测理论，教材待核对） | ④-4 |
 | A8 | “接收信号是 \(x(t)=s_i(t)+n(t)\)（加性噪声）。” | 假设（接收模型） | ④-2 |
@@ -66,134 +69,126 @@ source: 数字通信标准结论（示例；教材版次待核对）
 |---|---|---|---|---|
 | \(E_b\) | 每比特能量 | \(E_b>0\) | 焦耳 | 确定 |
 | \(N_0\) | 单边噪声功率谱密度 | \(N_0>0\) | 瓦/赫兹 | 确定 |
+| \(S\) | 平均信号功率 | \(S>0\) | 瓦 | 确定 |
+| \(R_b\) | 比特率 | \(R_b>0\) | bit/s | 确定 |
+| \(B\) | 噪声带宽 | \(B>0\) | 赫兹 | 确定 |
+| \(T_b\) | 每比特时长，约定 \(T_b=1/R_b\) | \(T_b>0\) | 秒 | 确定 |
 | \(s_i(t)\) | 第 \(i\) 个发送波形，\(i=0,1\) | 能量有限 | 电压 | 确定 |
-| \(\varphi(t)\) | 单位能量基函数 | \(\int_0^T\varphi^2dt=1\) | 1/\(\sqrt{\text{秒}}\) | 确定 |
+| \(\varphi(t)\) | 单位能量基函数 | \(\int_0^{T_b}\varphi^2dt=1\) | 1/\(\sqrt{\text{秒}}\) | 确定 |
 | \(a_i\) | \(s_i\) 在 \(\varphi\) 上的坐标 | 实数 | 电压·\(\sqrt{\text{秒}}\) | 确定 |
+| \(x(t)\) | 接收信号 \(s_i(t)+n(t)\) | 能量有限 | 电压 | 随机过程 |
 | \(n(t)\) | 信道白高斯噪声 | 零均值 | 电压 | 随机过程 |
 | \(r\) | 取样判决变量 | 实数 | 电压 | 随机变量 |
 | \(n\) | 噪声在 \(\varphi\) 上的投影 | 实数 | 电压 | 随机变量 |
 | \(\sigma^2\) | \(n\) 的方差 | \(>0\) | 电压² | 确定 |
+| \(Q(x)\) | 标准正态尾函数 \(\int_x^\infty\frac{e^{-u^2/2}}{\sqrt{2\pi}}du\) | \([0,1]\) | 无量纲 | 确定 |
 | \(P_b\) | 平均误比特率 | \([0,1]\) | 无量纲 | 确定 |
 
-**约定**：符号区间 \([0,T_b)\)；"白"按 A3 的双边功率谱密度 \(N_0/2\) 定义；\(Q\) 按 A6 定义，因此 \(P(n<-\sqrt{E_b})=Q(\sqrt{E_b}/\sigma)\)。
+**约定**：符号区间 \([0,T_b)\)，\(T_b=1/R_b\)（下面的积分上限一律用 \(T_b\)）；"白"按 A3 的双边功率谱密度 \(N_0/2\) 定义；\(Q\) 按 A6 定义，因此 \(P(n<-\sqrt{E_b})=Q(\sqrt{E_b}/\sigma)\)。
 
 > 学习者会追问：\(N_0/2\) 的 1/2 是"双边"带来的，若有人用单边谱密度，公式会差多少？
 
 ## ④ 成立依据
 
-**④-1 把两个波形写成同一基函数上的相反坐标。**
+**④-1 坐标化**
+- **条件：** 使用前件 A5：“基函数 \(\varphi(t)\) 是单位能量实函数：\(\int_0^{T_b}\varphi^2(t)dt=1\)，且 \(s_i(t)=a_i\varphi(t)\)。”；使用前件 A2：“两个发送波形互为相反数：\(s_1(t)=-s_0(t)\)。”
+- **过程：** 设 \(s_1(t)=a_1\varphi(t)\)、\(s_0(t)=a_0\varphi(t)\)。发送 \(s_1\) 时能量为
 
-使用前件 A5：“基函数 \(\varphi(t)\) 是单位能量实函数：\(\int_0^T\varphi^2(t)dt=1\)，且 \(s_i(t)=a_i\varphi(t)\)。”
-使用前件 A2：“两个发送波形互为相反数：\(s_1(t)=-s_0(t)\)。”
+  \[ E_b=\int_0^{T_b} s_1^2(t)\,dt=a_1^2\int_0^{T_b}\varphi^2(t)\,dt=a_1^2, \]
 
-由 A5 设 \(s_1(t)=a_1\varphi(t)\)、\(s_0(t)=a_0\varphi(t)\)。发送 \(s_1\) 时能量为
+  取 \(a_1=+\sqrt{E_b}\)；再由 A2 得 \(s_0(t)=-s_1(t)\)。
+- **结果：** \(s_1(t)=+\sqrt{E_b}\varphi(t)\)；\(s_0(t)=-\sqrt{E_b}\varphi(t)\)，即 \(a_0=-\sqrt{E_b}\)。
 
-\[ E_b=\int_0^T s_1^2(t)\,dt=a_1^2\int_0^T\varphi^2(t)\,dt=a_1^2, \]
+**④-2 求取样判决变量**
+- **条件：** 使用前件 A4：“接收端理想同步；取样时刻只含当前符号，无码间串扰。”；使用前件 A5：“基函数 \(\varphi(t)\) 是单位能量实函数：\(\int_0^{T_b}\varphi^2(t)dt=1\)，且 \(s_i(t)=a_i\varphi(t)\)。”；使用前件 A8：“接收信号是 \(x(t)=s_i(t)+n(t)\)（加性噪声）。”
+- **过程：** 接收信号
 
-取 \(a_1=+\sqrt{E_b}\)。由 A2 得 \(s_0(t)=-s_1(t)=-\sqrt{E_b}\varphi(t)\)，所以 \(a_0=-\sqrt{E_b}\)。于是
+  \[ x(t)=s_i(t)+n(t), \]
 
-\[ s_1(t)=+\sqrt{E_b}\,\varphi(t),\qquad s_0(t)=-\sqrt{E_b}\,\varphi(t). \]
+  在取样时刻投影到 \(\varphi(t)\)：
 
-**④-2 求取样判决变量。**
+  \[ r=\int_0^{T_b} x(t)\varphi(t)\,dt=\int_0^{T_b} s_i(t)\varphi(t)\,dt+\int_0^{T_b} n(t)\varphi(t)\,dt. \]
 
-使用前件 A4：“接收端理想同步；取样时刻只含当前符号，无码间串扰。”
-使用前件 A5（同 ④-1 原句）。
-使用前件 A8：“接收信号是 \(x(t)=s_i(t)+n(t)\)（加性噪声）。”
+  由 A5，\(\int_0^{T_b} s_i(t)\varphi(t)dt=a_i\int_0^{T_b}\varphi^2dt=a_i\)；令 \(n=\int_0^{T_b} n(t)\varphi(t)dt\)。
+- **结果：** \(r=a_i+n\)，即
 
-接收信号 \(x(t)=s_i(t)+n(t)\)。在取样时刻把它投影到 \(\varphi(t)\)：
+  \[ r=\begin{cases}+\sqrt{E_b}+n,& s_1\text{ 发送},\\ -\sqrt{E_b}+n,& s_0\text{ 发送}.\end{cases} \]
 
-\[ r=\int_0^T x(t)\varphi(t)\,dt=\int_0^T s_i(t)\varphi(t)\,dt+\int_0^T n(t)\varphi(t)\,dt. \]
+**④-3 求噪声投影的分布**
+- **条件：** 使用前件 A3：“噪声 \(n(t)\) 是零均值加性白高斯噪声，自相关 \(\mathbb E[n(t)n(t+\tau)]=\frac{N_0}{2}\delta(\tau)\)。”；使用前件 A9：“零均值高斯过程在确定性函数上的积分仍是零均值高斯变量。”；使用前件 A10：“\(\int f(t)\delta(t-u)\,dt=f(u)\)。”
+- **过程：** 由 A3，\(\mathbb E[n(t)]=0\)，所以
 
-由 A5，\(\int_0^T s_i(t)\varphi(t)dt=a_i\int_0^T\varphi^2dt=a_i\)。令 \(n=\int_0^T n(t)\varphi(t)dt\)，得
+  \[ \mathbb E[n]=\int_0^{T_b}\mathbb E[n(t)]\varphi(t)\,dt=0. \]
 
-\[ r=a_i+n= \begin{cases}+\sqrt{E_b}+n,& s_1\text{ 发送},\\ -\sqrt{E_b}+n,& s_0\text{ 发送}.\end{cases} \]
+  把方差写成二重积分，再用 A3 的自相关：
 
-**④-3 求噪声投影的分布。**
+  \[ \mathbb E[n^2]=\int_0^{T_b}\!\!\int_0^{T_b}\mathbb E[n(t)n(u)]\,\varphi(t)\varphi(u)\,dt\,du =\frac{N_0}{2}\int_0^{T_b}\!\!\int_0^{T_b}\delta(t-u)\varphi(t)\varphi(u)\,dt\,du. \]
 
-使用前件 A3：“噪声 \(n(t)\) 是零均值加性白高斯噪声，自相关 \(\mathbb E[n(t)n(t+\tau)]=\frac{N_0}{2}\delta(\tau)\)。”
-使用前件 A9：“零均值高斯过程在确定性函数上的积分仍是零均值高斯变量。”
-使用前件 A10：“\(\int f(t)\delta(t-u)\,dt=f(u)\)。”
+  由 A10，先对 \(t\) 积分得 \(\varphi(u)\)：
 
-由 A3，\(\mathbb E[n(t)]=0\)，所以
+  \[ \mathbb E[n^2]=\frac{N_0}{2}\int_0^{T_b}\varphi^2(u)\,du=\frac{N_0}{2}; \]
 
-\[ \mathbb E[n]=\int_0^T\mathbb E[n(t)]\varphi(t)\,dt=0. \]
-
-求方差：把两个积分写成二重积分，再用 A3 的自相关，
-
-\[ \mathbb E[n^2]=\int_0^T\!\!\int_0^T \mathbb E[n(t)n(u)]\,\varphi(t)\varphi(u)\,dt\,du =\frac{N_0}{2}\int_0^T\!\!\int_0^T\delta(t-u)\varphi(t)\varphi(u)\,dt\,du. \]
-
-由 A10，先对 \(t\) 积分得 \(\varphi(u)\)，于是
-
-\[ \mathbb E[n^2]=\frac{N_0}{2}\int_0^T\varphi^2(u)\,du=\frac{N_0}{2}. \]
-
-由 A9，零均值高斯过程在确定性函数上的积分仍是高斯变量，因此
-
-\[ n\sim\mathcal N\!\left(0,\frac{N_0}{2}\right),\qquad \sigma=\sqrt{\frac{N_0}{2}}. \]
+  由 A9，高斯性保持。
+- **结果：** \(n\sim\mathcal N\!\left(0,\frac{N_0}{2}\right)\)，\(\sigma=\sqrt{\frac{N_0}{2}}\)。
 
 > 学习者会追问：为什么方差是 \(N_0/2\) 而不是 \(N_0\)？——因为 A3 给的是**双边**谱密度 \(N_0/2\)，投影只取一维。
 
-**④-4 求最佳判决门限。**
+**④-4 求最佳判决门限**
+- **条件：** 使用前件 A1：“二进制发送，两个假设等概：\(P(s_1)=P(s_0)=1/2\)。”；使用前件 A7：“等概时最大似然判决为：选择使 \(f(r\mid s_i)\) 更大的 \(i\)。”；由 ④-3，\(n\) 零均值、方差 \(\sigma^2\)，发送 \(s_1\) 时 \(r=\sqrt{E_b}+n\)、发送 \(s_0\) 时 \(r=-\sqrt{E_b}+n\)。
+- **过程：** 两个条件密度为
 
-使用前件 A1：“二进制发送，两个假设等概：\(P(s_1)=P(s_0)=1/2\)。”
-使用前件 A7：“等概时最大似然判决为：选择使 \(f(r\mid s_i)\) 更大的 \(i\)。”
+  \[ f(r\mid s_1)=\frac{1}{\sqrt{2\pi\sigma^2}}\exp\!\left[-\frac{(r-\sqrt{E_b})^2}{2\sigma^2}\right],\qquad f(r\mid s_0)=\frac{1}{\sqrt{2\pi\sigma^2}}\exp\!\left[-\frac{(r+\sqrt{E_b})^2}{2\sigma^2}\right]. \]
 
-由 ④-3，\(n\) 零均值、方差 \(\sigma^2\)。发送 \(s_1\) 时 \(r=\sqrt{E_b}+n\)；发送 \(s_0\) 时 \(r=-\sqrt{E_b}+n\)。所以
+  两式相除：
 
-\[ f(r\mid s_1)=\frac{1}{\sqrt{2\pi\sigma^2}}\exp\!\left[-\frac{(r-\sqrt{E_b})^2}{2\sigma^2}\right],\qquad f(r\mid s_0)=\frac{1}{\sqrt{2\pi\sigma^2}}\exp\!\left[-\frac{(r+\sqrt{E_b})^2}{2\sigma^2}\right]. \]
+  \[ \frac{f(r\mid s_1)}{f(r\mid s_0)}=\exp\!\left[-\frac{(r-\sqrt{E_b})^2}{2\sigma^2}+\frac{(r+\sqrt{E_b})^2}{2\sigma^2}\right]. \]
 
-两式相除：
+  展开平方：
 
-\[ \frac{f(r\mid s_1)}{f(r\mid s_0)}=\exp\!\left[-\frac{(r-\sqrt{E_b})^2}{2\sigma^2}+\frac{(r+\sqrt{E_b})^2}{2\sigma^2}\right]. \]
+  \[ (r+\sqrt{E_b})^2-(r-\sqrt{E_b})^2=4r\sqrt{E_b}, \]
 
-展开平方：
+  所以
 
-\[ (r+\sqrt{E_b})^2-(r-\sqrt{E_b})^2=4r\sqrt{E_b}, \]
+  \[ \frac{f(r\mid s_1)}{f(r\mid s_0)}=\exp\!\left(\frac{2r\sqrt{E_b}}{\sigma^2}\right). \]
 
-所以
+  指数单调递增，故比值 \(>1\iff r>0\)。
+- **结果：** 判决规则 \(r>0\Rightarrow\) 判 \(s_1\)、\(r<0\Rightarrow\) 判 \(s_0\)，**门限为 0**。
 
-\[ \frac{f(r\mid s_1)}{f(r\mid s_0)}=\exp\!\left(\frac{2r\sqrt{E_b}}{\sigma^2}\right). \]
+**④-5 求发送 \(s_1\) 时的错误概率**
+- **条件：** 由 ④-2，发送 \(s_1\) 时 \(r=\sqrt{E_b}+n\)；由 ④-4，判错当且仅当 \(r<0\)。
+- **过程：** 把 \(r\) 代入判错条件：
 
-指数单调递增，故比值 \(>1\iff r>0\)。由 A7，判决规则为
+  \[ r<0\iff \sqrt{E_b}+n<0\iff n<-\sqrt{E_b}. \]
 
-\[ r>0\Rightarrow\text{判 }s_1,\qquad r<0\Rightarrow\text{判 }s_0, \]
+- **结果：** \(P(\text{错}\mid s_1)=P(n<-\sqrt{E_b})\)。
 
-即门限为 0。
+**④-6 把概率化成 \(Q\) 函数**
+- **条件：** 使用前件 A6：“\(Q(x)=\int_x^\infty\frac{1}{\sqrt{2\pi}}e^{-u^2/2}du\)，且 \(Q(x)\) 单调递减。”；由 ④-3，\(n\) 均值 0、标准差 \(\sigma=\sqrt{N_0/2}\)。
+- **过程：** 令 \(z=n/\sigma\)，则 \(z\sim\mathcal N(0,1)\)，标准化：
 
-**④-5 求发送 \(s_1\) 时的错误概率。**
+  \[ P(n<-\sqrt{E_b})=P\!\left(z<-\frac{\sqrt{E_b}}{\sigma}\right)=Q\!\left(\frac{\sqrt{E_b}}{\sigma}\right). \]
 
-由 ④-2，发送 \(s_1\) 时 \(r=\sqrt{E_b}+n\)；由 ④-4，判错当且仅当 \(r<0\)，即
+  代入 \(\sigma\)：
 
-\[ \sqrt{E_b}+n<0\iff n<-\sqrt{E_b}. \]
+  \[ \frac{\sqrt{E_b}}{\sigma}=\frac{\sqrt{E_b}}{\sqrt{N_0/2}}=\sqrt{\frac{2E_b}{N_0}}. \]
 
-因此
+- **结果：** \(P(\text{错}\mid s_1)=Q\!\left(\sqrt{\frac{2E_b}{N_0}}\right)\)。
 
-\[ P(\text{错}\mid s_1)=P(n<-\sqrt{E_b}). \]
+**④-7 求发送 \(s_0\) 时的错误概率，并按等概取平均**
+- **条件：** 由 ④-2，发送 \(s_0\) 时 \(r=-\sqrt{E_b}+n\)；由 ④-4，判错当且仅当 \(r>0\)；由 ④-3，\(n\) 的分布关于 0 对称；使用前件 A1：“二进制发送，两个假设等概：\(P(s_1)=P(s_0)=1/2\)。”
+- **过程：** 判错条件
 
-**④-6 把概率化成 \(Q\) 函数。**
+  \[ r>0\iff -\sqrt{E_b}+n>0\iff n>\sqrt{E_b}, \]
 
-使用前件 A6：“\(Q(x)=\int_x^\infty\frac{1}{\sqrt{2\pi}}e^{-u^2/2}du\)，且 \(Q(x)\) 单调递减。”
+  利用 \(n\) 的分布关于 0 对称，\(P(n>\sqrt{E_b})=P(n<-\sqrt{E_b})\)，故
 
-由 ④-3，\(n\) 均值 0、标准差 \(\sigma=\sqrt{N_0/2}\)。令 \(z=n/\sigma\)，则 \(z\sim\mathcal N(0,1)\)，
+  \[ P(\text{错}\mid s_0)=Q\!\left(\sqrt{\frac{2E_b}{N_0}}\right). \]
 
-\[ P(n<-\sqrt{E_b})=P\!\left(z<-\frac{\sqrt{E_b}}{\sigma}\right)=Q\!\left(\frac{\sqrt{E_b}}{\sigma}\right). \]
+  等概平均：
 
-而
+  \[ P_b=\frac12P(\text{错}\mid s_1)+\frac12P(\text{错}\mid s_0). \]
 
-\[ \frac{\sqrt{E_b}}{\sigma}=\frac{\sqrt{E_b}}{\sqrt{N_0/2}}=\sqrt{\frac{2E_b}{N_0}}, \]
-
-所以
-
-\[ P(\text{错}\mid s_1)=Q\!\left(\sqrt{\frac{2E_b}{N_0}}\right). \]
-
-**④-7 求发送 \(s_0\) 时的错误概率，并按等概取平均。**
-
-由 ④-2，发送 \(s_0\) 时 \(r=-\sqrt{E_b}+n\)；由 ④-4，判错当且仅当 \(r>0\)，即 \(n>\sqrt{E_b}\)。由 \(n\) 的分布关于 0 对称，\(P(n>\sqrt{E_b})=P(n<-\sqrt{E_b})\)，故
-
-\[ P(\text{错}\mid s_0)=Q\!\left(\sqrt{\frac{2E_b}{N_0}}\right). \]
-
-由 A1 两种发送各占 \(1/2\)：
-
-\[ P_b=\frac12P(\text{错}\mid s_1)+\frac12P(\text{错}\mid s_0)=Q\!\left(\sqrt{\frac{2E_b}{N_0}}\right). \]
+- **结果：** \(P_b=Q\!\left(\sqrt{\frac{2E_b}{N_0}}\right)\)。
 
 > 学习者会追问：如果不等概，门限还是 0 吗？——不是；A1 一破，④-4 要重做（见 ⑤）。
 
@@ -222,4 +217,4 @@ source: 数字通信标准结论（示例；教材版次待核对）
 本条最关键的依据/环节：④-3 把白噪声投影到单位能量基函数，得到方差 \(N_0/2\)，不是 \(N_0\)。
 一句话记住：**2PSK 的误码率看每比特信噪比 \(E_b/N_0\)，不看峰值功率。**
 
-> **【dc.7.1-T1】2PSK（对极、相干、最佳门限、AWGN、等概）的误比特率为 P_b = Q(√(2E_b/N_0))。**
+**自测：**合上文档，写出 ④-3 中 \(\mathbb E[n^2]\) 的推导，并解释为什么 \(\sigma^2=N_0/2\) 而不是 \(N_0\)。

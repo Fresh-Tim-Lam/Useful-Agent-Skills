@@ -14,6 +14,8 @@ source: RFC 9293 §3.5（连接管理/状态机）
 
 ## 【net.3.2-L1】TCP 用三次握手建立连接：SYN、SYN-ACK、ACK 依次交换并确认双方初始序号，双方进入 ESTABLISHED。
 
+> **这个知识点是什么：** TCP 三次握手是客户端/服务器交换 SYN/SYN-ACK/ACK、建立双向连接并同步 ISN 的过程。
+
 ## ① 场景与角色
 
 客户端主动打开（CLOSED→SYN-SENT）；服务器被动打开（LISTEN→SYN-RECEIVED）。目标：交换并确认双方 ISN、协商选项，双方进入 ESTABLISHED。
@@ -53,3 +55,5 @@ RFC 9293 §3.5（连接管理/状态机）。SYN 占 1 个序号；ack 表示下
 - 成立条件：正常 TCP 连接建立、双方可达
 - 最易误用：SYN-ACK 的 ack 写成 x（忘 SYN 占序号）
 - 一句话记住：SYN-ACK 是“我的 SYN + 对你的 ACK”二合一
+
+**自测：**若 SYN-ACK 丢失，画出双方状态并标出谁在何时重传；再说明最终 ACK 丢失时为什么是服务器重传。

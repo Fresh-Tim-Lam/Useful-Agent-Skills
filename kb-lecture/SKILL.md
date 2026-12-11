@@ -29,6 +29,8 @@ license: 供本工作区内部使用
 | 8 | **悬空可见**：依赖不在库时必须三处标注（② ⚠️、⑤ 复现、⑥ 说明） | 无例外 |
 | 9 | **强度不越级**：`assumes` / `measures` 依赖会封顶本条的强度 | 无例外 |
 | 10 | **一类型一骨架**：写前先定 `knowledge_type`（T1–T6），定了就照那套写完，不借别套的节 | 无例外 |
+| 11 | **每条先 lead**：标题下、① 前必须有 `> **这个知识点是什么：** …`，一句零基础能读懂 | 无例外 |
+| 12 | **学习者六关**：交付前跑“入口/术语/具体对象/机制/数字闭环/自测”；每条末尾必须有 `**自测：**`（真能做的题/动作） | 无例外 |
 
 ## 条目骨架：先定类型
 
@@ -45,7 +47,7 @@ license: 供本工作区内部使用
 | T5 | 证据 | 缺「有多少证据、可不可信」 | 6 |
 | T6 | 取舍 | 缺「两个都能用，选哪个」 | 6 |
 
-**立项门槛（不变量 11）**：新类型没有至少一条真实条目跑通，就不写进骨架表；纸面设计不算数。**T1 不拆公理/定理**：同属 T1，差别只在 ④ 的内容与 `warrant_kind`（proof / axiom / assumption）。
+**立项门槛（见 `learning-quality.md` 的验收）**：新类型没有至少一条真实条目跑通，就不写进骨架表；纸面设计不算数。**T1 不拆公理/定理**：同属 T1，差别只在 ④ 的内容与 `warrant_kind`（proof / axiom / assumption）。
 **`knowledge_type` 必写**；旧字段 `mode` / `frame` 已迁移，出现即报错，不保留兼容层。
 **禁语按类型分**：全局禁语查"显然/易证/由对称性"；T2 另查"顾名思义/基本上算"；T3/T4 另查"大同小异/详见"；T5 查"无需多言"；T6 查"更先进/主流选择"；实现见 `scripts/kbcheck.py` 的 `TYPE_BANNED`。
 
@@ -101,16 +103,17 @@ fails_when: 需检偶数位错；需纠错或定位；突发错（相邻位成�
 | 文件 | 装什么 |
 |---|---|
 | [`IDENTITY.md`](IDENTITY.md) | 我是谁、默认动作、每轮三问、说话方式、契约。先读这个 |
-| [`MAINTAIN.md`](MAINTAIN.md) | 维护作业规程：加/改/废五步、五种状况、体检节奏、交付前自问七条 |
+| [`MAINTAIN.md`](MAINTAIN.md) | 维护作业规程：加/改/废五步、五种状况、体检节奏、交付前自问十一条 |
 | [`CHEATSHEET.md`](CHEATSHEET.md) | 一屏速查；上下文吃紧时只读这页 |
 | [`references/kb.md`](references/kb.md) | 条目 schema、边类型、检索协议、派生原则、掌握程度、Lean 对照 |
-| [`references/skeletons.md`](references/skeletons.md) | 六类骨架 1:1、每节必含项、专属禁语、示例指针 |
+| [`references/skeletons.md`](references/skeletons.md) | 六类骨架 1:1、每节必含项、学习者验收、专属禁语、示例指针 |
+| [`references/learning-quality.md`](references/learning-quality.md) | 学习质量六道关、T1–T6 学习者验收、交付前怎么用 |
 | [`references/format.md`](references/format.md) | 自查清单、禁语、四段式、命名细则、落盘结构、返工触发 |
 | [`references/claims.md`](references/claims.md) | 四档强度、强度继承、不可互通、fails_when 三态 |
 | [`references/claim-types.md`](references/claim-types.md) | 八类知识、判据、每类 ④ 模板、学科构成 |
 | [`references/lifecycle.md`](references/lifecycle.md) | status 生命周期、拆/合/废/改名、contradicts |
 | [`references/evidence.md`](references/evidence.md) | 哪些设计有文献支持、哪些自造、已知争议、引用纪律 |
-| [`references/examples.md`](references/examples.md) | 八个验收范例索引（T1–T6 各至少一个） |
+| [`references/examples.md`](references/examples.md) | 七个验收范例索引（T1–T6 各至少一个） |
 | [`scripts/README.md`](scripts/README.md) | 三道闸门、常见坑、回归基线 |
 | [`scripts/kbcheck.py`](scripts/kbcheck.py) | 类型节序、依赖悬空、成环、id 重复、强度越级、schema、首尾一致 |
 | [`scripts/build.py`](scripts/build.py) | `*_parts/*.html` → 讲义 HTML |

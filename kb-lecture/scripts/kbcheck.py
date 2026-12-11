@@ -24,6 +24,7 @@ E（退出码 1）:
     正文「依据 X」未在 ② 声明
     禁语命中
     类型节序缺小节
+    缺 lead（`> **这个知识点是什么：**`）或末尾缺 `**自测：**`
 W（仅提示）:
     depends_on 悬空
     statement 疑似重复（相似度 ≥ 0.85）
@@ -247,6 +248,11 @@ def check_schema(eid, meta, body):
     if skind == "alias":
         return  # 别名条目只是个指针，不检查正文
 
+    if "**这个知识点是什么：**" not in body:
+        add("E", eid, "缺 lead：标题下、① 前必须有 `> **这个知识点是什么：** …`（零基础能懂）")
+    if "**自测：**" not in body:
+        add("E", eid, "缺自测：条目末尾必须有 `**自测：**`（真能做的题/动作，不是“请复习”）")
+
     if not ID_RE.match(eid):
         add("W", eid, "id 不符合命名规范 <章>.<节>-<类型码><序号>")
 
@@ -453,6 +459,8 @@ def selfcheck(root=None):
         bad.append("SKILL.md 找不到「类型共六类：T1–T6」声明行")
     if re.search(r"\bM[1-6]\b", md):
         bad.append("SKILL.md 仍出现旧类型制标记")
+    if "这个知识点是什么" not in md or "自测" not in md:
+        bad.append("SKILL.md 未声明 lead / 自测要求")
     blk = re.search(r"```yaml\n(.*?)```", md, re.S)
     opt = set(re.findall(r"`(\w+):", md.split("选填")[1].split("\n")[0])) if "选填" in md else set()
     opt |= {"strength"}

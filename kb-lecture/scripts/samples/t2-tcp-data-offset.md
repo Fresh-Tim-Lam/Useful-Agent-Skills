@@ -14,6 +14,8 @@ source: RFC 9293 §3.1
 
 ## 【net.3.1-N1】TCP 首部的 Data Offset 是 4 bit 字段，以 32-bit 字为单位给出首部长度；合法值 5–15，对应 20–60 字节首部。
 
+> **这个知识点是什么：** TCP Data Offset 是 TCP 首部 4 bit 字段，用 32-bit 字表示首部长度，让接收方知道数据从哪里开始。
+
 ## ① 定义原文或字段布局
 
 RFC 9293 §3.1：“Data Offset (DOffset): 4 bits. The number of 32-bit words in the TCP Header. This indicates where the data begins. The TCP header (even one including options) is an integer multiple of 32 bits long.”
@@ -60,3 +62,5 @@ RFC 9293 §3.1：“Data Offset (DOffset): 4 bits. The number of 32-bit words in
 - 定义原句：4 bit、32-bit 字、5–15（20–60 B）
 - 最易误用：当字节数直接加；忘记填充计入 offset
 - 一句话记住：payload 从“首部起点 + offset×4”开始
+
+**自测：**若 MSS 选项 4 B、时间戳 10 B，首部从 20 B 起，Data Offset 应填多少？padding 是几字节？

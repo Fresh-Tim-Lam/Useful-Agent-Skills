@@ -31,8 +31,9 @@
 |---|---|
 | [`SKILL.md`](SKILL.md) | 主规程：不变量、条目骨架、字段、检索、落盘、交付节奏 |
 | [`IDENTITY.md`](IDENTITY.md) | 人格与取舍：默认动作、三问、说话方式、契约 |
-| [`MAINTAIN.md`](MAINTAIN.md) | 维护规程：加/改/废五步、五种状况、体检节奏、交付前七条 |
+| [`MAINTAIN.md`](MAINTAIN.md) | 维护规程：加/改/废五步、五种状况、体检节奏、交付前十一条 |
 | [`CHEATSHEET.md`](CHEATSHEET.md) | 一屏速查 |
+| [`references/learning-quality.md`](references/learning-quality.md) | 学习质量六道关、T1–T6 学习者验收 |
 | [`references/kb.md`](references/kb.md) | 条目 schema、边类型、检索协议、派生原则、Lean 对照 |
 | [`references/skeletons.md`](references/skeletons.md) | 六类骨架（T1–T6）与立项门槛 |
 | [`references/format.md`](references/format.md) | 自查清单、禁语、四段式、返工触发 |
@@ -40,7 +41,7 @@
 | [`references/claim-types.md`](references/claim-types.md) | 八类知识、每类 ④ 模板 |
 | [`references/lifecycle.md`](references/lifecycle.md) | status 生命周期、拆/合/废/改名 |
 | [`references/evidence.md`](references/evidence.md) | 哪些设计有文献支持、哪些自造、引用纪律 |
-| [`references/examples.md`](references/examples.md) | 八个验收范例索引（T1–T6） |
+| [`references/examples.md`](references/examples.md) | 七个验收范例索引（T1–T6） |
 | [`scripts/README.md`](scripts/README.md) | 三道闸门、常见坑、回归基线 |
 | [`scripts/kbcheck.py`](scripts/kbcheck.py) | 条目校验器（schema / 依赖 / 成环 / 强度 / 首尾 / 禁语） |
 | [`scripts/build.py`](scripts/build.py) | `*_parts/*.html` → 讲义 HTML |
