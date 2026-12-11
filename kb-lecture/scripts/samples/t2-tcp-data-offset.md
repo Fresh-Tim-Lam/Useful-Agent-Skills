@@ -34,8 +34,8 @@ RFC 9293 §3.1：“Data Offset (DOffset): 4 bits. The number of 32-bit words in
 >
 > | 知识点 | 来源 | 完整的阐述 |
 > |---|---|---|
-> | TCP 首部 | 库外 | 固定 20B 起，Data Offset×4 = 首部长度；本处用于① 字段定位；假设/场景：首部含 options；不成立时：偏移算错。 |
-> | 32-bit 字/字节换算 | 库外 | 4 B 对齐；offset 以 4 B 为单位；本处用于② 计算；假设/场景：无选项/有选项；不成立时：Data Offset 错。 |
+> | TCP 首部 | 库外 | 固定 20B 起，Data Offset×4 = 首部长度。 |
+> | 32-bit 字/字节换算 | 库外 | 4 B 对齐；offset 以 4 B 为单位。 |
 >
 > 以上为本文依赖；不要求先修，但缺哪条结论会失效。
 
