@@ -119,4 +119,4 @@ python scripts/t5_16qam_mapping.py --json
 
 **自测：**用 \(P_b\approx\frac34 Q(\sqrt{0.8\gamma})\) 算 \(E_b/N_0=10\) dB 的 Gray 理论 BER，与表中仿真值比较；说明 14 dB 为何不作强结论。
 
-**答案：**答案：\(\gamma=10\)，\(0.8\gamma=8\)，\(\sqrt{8}=2.828\)，\(Q(2.828)\approx2.34\times10^{-3}\)，\(P_b\approx\frac34\times2.34\times10^{-3}=1.75\times10^{-3}\)；表中仿真 1.713e-3，接近。14 dB 仿真仅 8 个错误、CI 宽，故不作强结论。
+**答案：**\(\gamma=10\)，\(0.8\gamma=8\)，\(\sqrt{8}=2.828\)，\(Q(2.828)\approx2.34\times10^{-3}\)，\(P_b\approx\frac34\times2.34\times10^{-3}=1.75\times10^{-3}\)；表中仿真 1.713e-3，接近。14 dB 仿真仅 8 个错误、CI 宽，故不作强结论。

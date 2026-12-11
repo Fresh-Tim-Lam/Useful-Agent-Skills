@@ -121,8 +121,19 @@ python3 kbcheck.py <目录> --stale      # 追加体检
 python3 kbcheck.py scripts/samples
 → 实测：3 条条目 / 0 错误 / 1 提示
   - t1-parity：悬空依赖 7.1-L3 / 7.1-L5 / 7.4-T1（借用，正常）
-  - 三条样本均有 lead + 末尾 `**自测：**`（缺任一即 E）
+  - 三条样本均有 lead + 末尾 `**自测：**` + `**答案：**`（缺任一即 E）
 ```
+
+**T5 证据复跑（路径要真实）**：
+
+```bash
+# 在 skill 根目录：
+python scripts/t5_16qam_mapping.py
+# 在仓库根目录：
+python skills/kb-lecture/scripts/t5_16qam_mapping.py
+```
+
+脚本实际位置：`skills/kb-lecture/scripts/t5_16qam_mapping.py`（与 `docs/research/kb-lecture/type-validation/t5_16qam_mapping.py` 同源）。**改脚本或示例命令后，先确认这个路径存在再写进文档。**
 
 **改动 kbcheck.py 后必须跑它**：出现任何 E 说明新检查误伤了合规条目。
 
