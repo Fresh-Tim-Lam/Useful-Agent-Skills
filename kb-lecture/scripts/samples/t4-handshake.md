@@ -57,3 +57,5 @@ RFC 9293 §3.5（连接管理/状态机）。SYN 占 1 个序号；ack 表示下
 - 一句话记住：SYN-ACK 是“我的 SYN + 对你的 ACK”二合一
 
 **自测：**若 SYN-ACK 丢失，画出双方状态并标出谁在何时重传；再说明最终 ACK 丢失时为什么是服务器重传。
+
+**答案：**答案：SYN-ACK 丢失时，客户端在 SYN-SENT 等 RTO 重传 SYN；服务器在 SYN-RECEIVED 定时器超时重传 SYN-ACK。最终 ACK 丢失时，服务器仍停在 SYN-RECEIVED，由它重传 SYN-ACK。

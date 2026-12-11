@@ -64,3 +64,5 @@ RFC 9293 §3.1：“Data Offset (DOffset): 4 bits. The number of 32-bit words in
 - 一句话记住：payload 从“首部起点 + offset×4”开始
 
 **自测：**若 MSS 选项 4 B、时间戳 10 B，首部从 20 B 起，Data Offset 应填多少？padding 是几字节？
+
+**答案：**答案：MSS 4 B + 时间戳 10 B = 14 B，补齐到 4 的倍数需 2 B padding，共 16 B；首部 20+16=36 B，Data Offset=36/4=9。

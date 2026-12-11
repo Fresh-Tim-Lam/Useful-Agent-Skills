@@ -96,3 +96,5 @@ source: 公式推算（示例数值；教材版次待核对）
 一句话记住：**不是“哪个好”，是“同步开销能不能压到工作点功率差以下”。**
 
 **自测：**给定 \(T_{\text{data}}=1\,\mathrm{ms}\)、\(T_{\text{sync}}=0.1\,\text{ms}\)、工作点 1e-5，算 \(\Delta_{\text{sync}}\) 并判断选 2PSK 还是 2DPSK。
+
+**答案：**答案：\(T_{\text{sync}}/T_{\text{data}}=0.1\)，\(\Delta=10\log_{10}(1.1)\approx0.414\) dB \(<0.75\) → 选 2PSK；若 \(T_{\text{data}}=1\) ms、\(T_{\text{sync}}=0.5\) ms，\(\Delta=10\log_{10}(1.5)\approx1.76\) dB \(>0.75\) → 选 2DPSK。
