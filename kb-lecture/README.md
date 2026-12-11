@@ -31,7 +31,7 @@
 |---|---|
 | [`SKILL.md`](SKILL.md) | 主规程：不变量、条目骨架、字段、检索、落盘、交付节奏 |
 | [`IDENTITY.md`](IDENTITY.md) | 人格与取舍：默认动作、三问、说话方式、契约 |
-| [`MAINTAIN.md`](MAINTAIN.md) | 维护规程：加/改/废五步、五种状况、体检节奏、交付前二十条 |
+| [`MAINTAIN.md`](MAINTAIN.md) | 维护规程：加/改/废五步、五种状况、体检节奏、交付前二十一条 |
 | [`CHEATSHEET.md`](CHEATSHEET.md) | 一屏速查 |
 | [`references/learning-quality.md`](references/learning-quality.md) | 学习质量六道关、T1–T6 学习者验收 |
 | [`references/kb.md`](references/kb.md) | 条目 schema、边类型、检索协议、派生原则、Lean 对照 |
