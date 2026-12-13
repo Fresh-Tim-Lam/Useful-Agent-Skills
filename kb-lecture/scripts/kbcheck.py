@@ -251,13 +251,15 @@ def check_schema(eid, meta, body):
     if skind == "alias":
         return  # 别名条目只是个指针，不检查正文
 
-    if "**这个知识点是什么：**" not in body:
+    # 标记两种写法都认：markdown 的 `**…**` 与 html 的 `<strong>…</strong>`
+    _plain = re.sub(r"<[^>]+>", "", body)
+    if "**这个知识点是什么：**" not in body and "这个知识点是什么：" not in _plain:
         add("E", eid, "缺 lead：标题下、① 前必须有 `> **这个知识点是什么：** …`（零基础能懂）")
-    if "**知识依赖" not in body:
+    if "**知识依赖" not in body and "知识依赖" not in _plain:
         add("E", eid, "缺知识依赖：lead 后、① 前必须有 `> **知识依赖（读之前先核对）：**` 块（KB 内 / KB 外 / 本条前提）")
-    if "**自测：**" not in body:
+    if "**自测：**" not in body and "自测：" not in _plain:
         add("E", eid, "缺自测：条目末尾必须有 `**自测：**`（真能做的题/动作，不是“请复习”）")
-    elif "**答案：**" not in body:
+    elif "**答案：**" not in body and "答案：" not in _plain:
         add("E", eid, "自测缺答案：有 `**自测：**` 就必须有 `**答案：**`（步骤/核对标准）")
 
     if not ID_RE.match(eid):
@@ -312,7 +314,7 @@ def check_schema(eid, meta, body):
     if st == "S":
         if not (meta.get("source") or re.search(r"版本|RFC|IETF|规范|文档", body)):
             add("E", eid, "strength=S 但无出处/版本（补 source 或 ④ 写 RFC/文档版本）")
-        elif not re.search(r"RFC\s*\d+|802\.\d+[a-z]*|\d+\.\d+版|v\d+\.\d+|GB/T\s*\d+|ISO\s*\d+",
+        elif not re.search(r"RFC\s*\d+|802\.\d+[a-z]*|\d+\.\d+版|第\s*\d+\s*版|v\d+\.\d+|GB/T\s*\d+|ISO\s*\d+",
                            body + str(meta.get("source", ""))):
             add("W", eid, "strength=S 但未见可核对的编号/版本号——「文档」二字不算出处")
     if st == "H":
@@ -545,6 +547,8 @@ def main(argv):
             "examples.md", "kb.md", "claims.md", "claim-types.md",
             "lifecycle.md", "evidence.md", "maintain.md", "skeletons.md"}
     files = [f for f in files if f.name.lower() not in skip]
+    # 讲义壳文件（00_head.html 之类）不是条目：<课程>_parts/ 里只有它没有 yaml 头
+    files = [f for f in files if not f.name.startswith("00")]
 
     for f in files:
         load_one(f)

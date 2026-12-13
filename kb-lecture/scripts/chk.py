@@ -105,7 +105,8 @@ async def main():
           navs: [...document.querySelectorAll('nav a')].map(a=>a.getAttribute('href'))
         })""")
         print(json.dumps(r, ensure_ascii=False))
-        bad = r['err'] or r['ov'] or r['tblOv']
+        # ov = body 宽 - 视口宽，负值表示没有横向溢出；只有 >0 才算溢出
+        bad = r['err'] or max(0, r['ov']) or r['tblOv']
         miss = [s for s in r['secs'] if '#' + s not in r['navs']]
         if miss:
             print('NAV MISSING:', miss)
